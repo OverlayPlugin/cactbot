@@ -42,7 +42,7 @@ type OverrideContainer = {
 // these will only be added if the name is correct, and will throw
 // errors if not found.
 const _KNOWN_IDS: NameKeyToTerritoryId = {
-  'TheDiadem': 929,
+  'TheDiadem': 939, // a2fx_3 (CFC 753), the current Diadem; 901 and 929 are earlier versions
   'TheGildedAraya': 1136, // TT 509 is a duplicate conflict, possibly due to separate entry for FanFest trial
 };
 
