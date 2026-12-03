@@ -207,8 +207,8 @@ const triggerSet: TriggerSet<Data> = {
     },
     {
       'locale': 'tc',
-      'missingTranslations': true,
       'replaceSync': {
+        'Lucky Face': '幸運石面',
         'Lucky Sphinx': '幸運斯芬克斯',
       },
     },
