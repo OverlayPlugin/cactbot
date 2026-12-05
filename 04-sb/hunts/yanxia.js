@@ -25,4 +25,12 @@ Options.Triggers.push({
       response: Responses.getBehind(),
     },
   ],
+  timelineReplace: [
+    {
+      'locale': 'tc',
+      'replaceSync': {
+        'Angada': '安迦達',
+      },
+    },
+  ],
 });

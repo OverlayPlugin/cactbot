@@ -358,9 +358,9 @@ Options.Triggers.push({
     {
       'locale': 'tc',
       'replaceSync': {
-        'Annia Quo Soranus': '安妮亞·庫奧·索拉努斯',
+        'Annia Quo Soranus': '安妮亞・庫奧・索拉努斯',
         'Ceruleum Tank': '青磷水罐',
-        'Julia Quo Soranus': '茱莉亞·庫奧·索拉努斯',
+        'Julia Quo Soranus': '茱莉亞・庫奧・索拉努斯',
         'Mark III-B Magitek Colossus': '魔導巨兵三型B式',
         'Prometheus': '普羅米修士',
         'Soranus Duo': '茱莉亞&安妮亞',

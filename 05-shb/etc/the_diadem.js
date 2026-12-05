@@ -84,9 +84,9 @@ Options.Triggers.push({
     },
     {
       'locale': 'tc',
-      'missingTranslations': true,
       'replaceSync': {
         'The Diadem': '雲冠群島',
+        'You sense a grade .* clouded .*': '在.*米處發現了.級的夢幻的(?:礦脈|石場|良材|草場).?',
       },
     },
     {

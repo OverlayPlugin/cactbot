@@ -134,7 +134,7 @@ Options.Triggers.push({
     {
       'locale': 'tc',
       'replaceSync': {
-        'Maliktender': '馬利克巨人掌',
+        'Maliktender': '馬利克巨人掌怪',
         'Sugaar': '休格爾',
         'Tarchia': '多智獸',
       },

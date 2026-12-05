@@ -284,7 +284,7 @@ Options.Triggers.push({
         'Magna Roader': '魔導機車大魔',
         'Mark XLIII Mini Cannon': '43式小迫擊砲',
         'Project Aegis': '強化實驗室',
-        'Subject Number XXIV': '024號',
+        'Subject Number XXIV': '實驗體024號',
         'Terrestrial Weaponry': '陸戰兵器開發室',
         'The Assessment Grounds': '性能試驗場',
       },

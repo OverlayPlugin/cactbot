@@ -2736,7 +2736,7 @@ Options.Triggers.push({
       'locale': 'tc',
       'replaceSync': {
         'Aqueduct Belladonna': '水道劇毒美人',
-        'Aqueduct Dryad': '水道樹妖',
+        'Aqueduct Dryad': '水道德律亞得',
         'Aqueduct Kaluk': '水道卡櫨克',
         'Aqueduct Udumbara': '水道優曇婆羅花',
         'Arcane Font': '立體魔法陣',
@@ -2745,7 +2745,7 @@ Options.Triggers.push({
         'Gladiator of Sil\'dih': '希拉狄哈劍鬥士',
         'Hateful Visage': '亡國咒像',
         'Infern Brand': '蜥蜴人咒具',
-        'Shadowcaster Zeless Gah': '鬼陰火 澤雷斯·夏',
+        'Shadowcaster Zeless Gah': '鬼陰火 澤雷斯・夏',
         'Sil\'dihn Armor': '希拉狄哈惡魔裝甲',
         'Sil\'dihn Dullahan': '希拉狄哈無頭騎士',
         'Silken Puff': '羽衣精的絨球',

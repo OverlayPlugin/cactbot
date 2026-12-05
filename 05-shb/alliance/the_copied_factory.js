@@ -1026,7 +1026,7 @@ Options.Triggers.push({
       'replaceSync': {
         '9S-operated Flight Unit': '9S：裝備飛行裝置',
         '9S-Operated Walking Fortress': '9S：接入多腳戰車',
-        'Engels': '昂格士',
+        'Engels': '恩格斯',
         '(?<! )Flight Unit': '飛行裝置',
         'Goliath Tank': '大型戰車',
         'Hobbes': '霍布斯',

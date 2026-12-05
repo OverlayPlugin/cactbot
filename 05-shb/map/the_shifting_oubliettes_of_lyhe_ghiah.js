@@ -253,4 +253,22 @@ Options.Triggers.push({
     // Daen Ose The Avaricious (Ultros form): Wave of Turmoil - knockback from center with AoEs on outside*
     // Daen Ose The Avaricious (Ultros form): Falling Water - baited AoE on marked player
   ],
+  timelineReplace: [
+    {
+      'locale': 'tc',
+      'replaceSync': {
+        'Daen Ose the Avaricious': '視財如命 代恩・奧瑟',
+        'Fuath Troublemaker': '搗亂的水妖',
+        'Secret Basket': '神秘籃筐',
+        'Secret Cladoselache': '神秘裂口鯊',
+        'Secret Djinn': '神秘鎮尼',
+        'Secret Keeper': '神秘守衛',
+        'Secret Korrigan': '神秘木精',
+        'Secret Serpent': '神秘巨蟒',
+        'Secret Swallow': '神秘海燕',
+        'Secret Undine': '神秘溫蒂尼',
+        'Secret Worm': '神秘蠕蟲',
+      },
+    },
+  ],
 });

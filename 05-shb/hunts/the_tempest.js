@@ -160,7 +160,7 @@ Options.Triggers.push({
       'locale': 'tc',
       'replaceSync': {
         'Baal': '巴力',
-        'Gunitt': '顧尼圖',
+        'Gunitt': '顧尼特',
         'Rusalka': '盧莎卡',
       },
     },

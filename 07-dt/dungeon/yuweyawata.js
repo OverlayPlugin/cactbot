@@ -362,7 +362,7 @@ Options.Triggers.push({
     {
       'locale': 'tc',
       'replaceSync': {
-        'Lindblum Zaghnal': '林德布魯姆扎古納魯',
+        'Lindblum Zaghnal': '林德布魯姆札戈斧龍',
         'Lunipyati': '魯尼皮亞提',
         'Overseer Kanilokka': '卡尼洛喀站長',
         'Preserved Soul': '站員的亡魂',

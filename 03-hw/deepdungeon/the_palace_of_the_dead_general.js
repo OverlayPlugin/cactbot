@@ -316,7 +316,7 @@ Options.Triggers.push({
     {
       'locale': 'tc',
       'replaceSync': {
-        'Mimic': '模仿',
+        'Mimic': '擬態怪',
       },
     },
     {

@@ -1129,7 +1129,7 @@ Options.Triggers.push({
         'Magicked Puppet': '索恩自走士兵',
         'Powder Keg': '大桶炸彈',
         'Regret': '亡念',
-        'Shadowcaster Zeless Gah': '鬼陰火 澤雷斯·夏',
+        'Shadowcaster Zeless Gah': '鬼陰火 澤雷斯・夏',
         'Silken Puff': '羽衣精的絨球',
         'Silkie': '羽衣精',
         'The Cornice Of Favor': '御前鬥技台',

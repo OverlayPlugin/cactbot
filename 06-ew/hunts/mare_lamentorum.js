@@ -321,7 +321,7 @@ Options.Triggers.push({
     {
       'locale': 'tc',
       'replaceSync': {
-        'Lunatender Queen': '月面仙人掌女王',
+        'Lunatender Queen': '月面仙人掌怪女王',
         'Mousse Princess': '慕斯公主',
         'Ruminator': '沉思之物',
       },

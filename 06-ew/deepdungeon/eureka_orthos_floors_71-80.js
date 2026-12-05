@@ -326,7 +326,7 @@ Options.Triggers.push({
         'Orthos Gulo Gulo': '正統狼獾',
         'Orthos Kargas': '正統卡爾加斯',
         'Orthos Primelephas': '正統曙象',
-        'Orthos Sasquatch': '正統雪怪',
+        'Orthos Sasquatch': '正統大腳巨猿',
         'Orthos Skatene': '正統斯卡尼特',
         'Orthos Thunderbeast': '正統雷獸',
         'Orthos Toco Toco': '正統巨嘴鳥',

@@ -598,7 +598,7 @@ Options.Triggers.push({
         'Cruise Chaser': '巡航驅逐者',
         'E\\\\.D\\\\.D\\\\.': '護航機甲',
         'Multifield': '層積科學結界',
-        'Plasma Shield': '等離子護盾',
+        'Plasma Shield': '電漿護盾',
         'The Main Generators': '中樞大動力室',
       },
       'replaceText': {

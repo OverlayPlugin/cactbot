@@ -67,4 +67,14 @@ Options.Triggers.push({
     // Twister - front cleave?
     // Crosswind - pulsing AoE with knockback?
   ],
+  timelineReplace: [
+    {
+      'locale': 'tc',
+      'replaceSync': {
+        'Canal Scorpion': '運河熔岩蠍',
+        'Canal Thunderbeast': '運河雷獸',
+        'Canal Wraith': '運河幽靈',
+      },
+    },
+  ],
 });
