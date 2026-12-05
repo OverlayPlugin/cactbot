@@ -32,6 +32,14 @@ const triggerSet: TriggerSet<Data> = {
       response: Responses.getBehind(),
     },
   ],
+  timelineReplace: [
+    {
+      'locale': 'tc',
+      'replaceSync': {
+        'Angada': '安迦達',
+      },
+    },
+  ],
 };
 
 export default triggerSet;

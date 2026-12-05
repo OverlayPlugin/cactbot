@@ -328,7 +328,7 @@ const triggerSet: TriggerSet<Data> = {
       'locale': 'tc',
       'replaceSync': {
         'Forgiven Revelry': '得到寬恕的放縱',
-        'Forgiven Ambition': '得到寬恕的奢望',
+        'Forgiven Ambition': '得到寬恕的野心',
         'Forgiven Prejudice': '得到寬恕的偏見',
         'Forgiven Obscenity': '得到寬恕的猥褻',
         'Forgiven Cruelty': '得到寬恕的殘忍',

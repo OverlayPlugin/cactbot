@@ -258,13 +258,13 @@ const triggerSet: TriggerSet<Data> = {
       'locale': 'tc',
       'replaceSync': {
         'Abalathian Hornbill': '阿巴拉提亞犀鳥',
-        'Dotoli Ciloc': '旋風扇德托里·西羅克',
+        'Dotoli Ciloc': '旋風扇德托里・西羅克',
         'Garuda': '迦樓羅',
-        'Nuzal Hueloc': '飛天槍 奴札爾·懷羅克',
+        'Nuzal Hueloc': '飛天槍 奴札爾・懷羅克',
         'The Cage': '巢營門前',
         'The Tlachtli': '塔帕索利鬥技場',
         'The Vortex': '風神祭壇',
-        'Tozol Huatotl': '晴天霹靂 托佐爾·法托特爾',
+        'Tozol Huatotl': '晴天霹靂 托佐爾・法托特爾',
         'Floating Turret': '氣球砲塔',
       },
       'replaceText': {

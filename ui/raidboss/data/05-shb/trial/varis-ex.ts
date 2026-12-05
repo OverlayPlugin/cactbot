@@ -495,7 +495,7 @@ const triggerSet: TriggerSet<Data> = {
         'Magitek Turret II': '魔導砲塔II',
         'Phantom Varis': '瓦厲斯的幻影',
         'Terminus Est': '恩惠終結',
-        'Varis Yae Galvus': '瓦厲斯·耶·加爾烏斯',
+        'Varis Yae Galvus': '瓦厲斯・耶・加爾烏斯',
         'Ventus Est': '是為疾風',
       },
       'replaceText': {

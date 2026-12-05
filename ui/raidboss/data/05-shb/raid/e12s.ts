@@ -2225,7 +2225,7 @@ const triggerSet: TriggerSet<Data> = {
         'Bomb Boulder': '爆破岩石',
         'Chiseled Sculpture': '被創造的男性',
         'Eden\'s Promise': '伊甸之約',
-        'Guardian Of Eden': '伊甸守衛',
+        'Guardian Of Eden': '伊甸守護者',
         'Ice Pillar': '冰柱',
         'Oracle Of Darkness': '暗之巫女',
         'Sorrow\'s Hourglass': '悲傷的沙漏',
