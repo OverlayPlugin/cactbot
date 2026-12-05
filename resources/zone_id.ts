@@ -478,7 +478,7 @@ const data = {
   'TheDancingPlagueExtreme': 858,
   'TheDarkInside': 992,
   'TheDeadEnds': 973,
-  'TheDiadem': 929,
+  'TheDiadem': 939,
   'TheDiademEasy': 512,
   'TheDiademHard': 515,
   'TheDiademHuntingGrounds': 625,
