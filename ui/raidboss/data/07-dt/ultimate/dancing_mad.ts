@@ -557,7 +557,7 @@ const forsakenOutputStrings: OutputStrings = {
   },
   baitConeFromPlayer: {
     en: 'Bait Cone from ${player}',
-    de: 'Kegel von ${player} weg ködern',
+    de: 'Kegel von ${player} ködern',
     fr: 'Attirez le cône depuis ${player}',
     cn: '引导${player}的扇形',
     ko: '${player}의 부채꼴 유도',
@@ -915,7 +915,7 @@ const blackHoleOutputStrings: OutputStrings = {
   },
   getDirTethers: {
     en: '${num}Get ${dir1}/${dir2} Tethers',
-    de: '${num} Nimm ${dir1}/${dir2} Verbindung',
+    de: '${num} Nimm ${dir1}/${dir2} Verbindungen',
     fr: '${num}Prenez les liens ${dir1}/${dir2}',
     cn: '${num} 接 ${dir1}/${dir2} 线',
     ko: '${num}${dir1}/${dir2} 선 가져오기',
@@ -970,7 +970,7 @@ const blackHoleOutputStrings: OutputStrings = {
   },
   middleThenGetDirTethers: {
     en: '${num}Middle => Get ${dir1}/${dir2} Tethers',
-    de: '${num}Mitte => Nimm ${dir1}/${dir2} Verbindung',
+    de: '${num}Mitte => Nimm ${dir1}/${dir2} Verbindungen',
     fr: '${num}Milieu => Prenez les liens ${dir1}/${dir2}',
     cn: '${num} 中间 => 接 ${dir1}/${dir2} 线',
     ko: '${num}중앙 => ${dir1}/${dir2} 선 가져오기',
