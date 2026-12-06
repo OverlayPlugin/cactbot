@@ -1229,24 +1229,24 @@ const triggerSet: TriggerSet<Data> = {
         en:
           `Tether priority configured relative to Kefka: DPS CW, Support 2nd CW, Accretion 3rd CW<br />
         D>S>A: #1 DPS, #1 Support, #1 Accretion, #2 DPS, #2 Support, #2 Accretion, #3 DPS, #3 Support<br />
-        S>D>A: #1 Support, #1 DPS, #1 Accretion, #2 Support, #2 DPS, #2 Accretion, #3 Support, #2 DPS<br />
+        S>D>A: #1 Support, #1 DPS, #1 Accretion, #2 Support, #2 DPS, #2 Accretion, #3 Support, #3 DPS<br />
         D>S>A Double Tether: BH1 & BH 4 only 1 person grab tethers. BH1 #1 Support, #1 DPS; BH4 #3 Support, #3 DPS<br />
         Generic: Calls the Nothingness set number and tether directions in CW order from Kefka`,
         de:
           `Verbindungspriorität relativ zu Kefka: DPS im Uhrzeigersinn, Support an zweiter Stelle, Chaossumpf an dritter Stelle.<br />
         D>S>A: #1 DPS, #1 Support, #1 Chaossumpf, #2 DPS, #2 Support, #2 Chaossumpf, #3 DPS, #3 Support<br />
-        S>D>A: #1 Support, #1 DPS, #1 Chaossumpf, #2 Support, #2 DPS, #2 Chaossumpf, #3 Support, #2 DPS<br />
+        S>D>A: #1 Support, #1 DPS, #1 Chaossumpf, #2 Support, #2 DPS, #2 Chaossumpf, #3 Support, #3 DPS<br />
         D>S>A Doppelverbindung: Bei BH1 und BH4 nimmt nur eine Person beide Verbindungen. BH1: #1 Support, #1 DPS; BH4: #3 Support, #3 DPS<br />
         Generisch: Nennt die Nothingness-Setnummer und die Verbindungsrichtungen im Uhrzeigersinn ab Kefka.`,
         fr:
           `Priorité des liens configurée relativement à Kefka : DPS sens horaire, Support 2e sens horaire, Bourbier du chaos 3e sens horaire<br />
         D>S>A: #1 DPS, #1 Support, #1 Bourbier, #2 DPS, #2 Support, #2 Bourbier, #3 DPS, #3 Support<br />
-        S>D>A: #1 Support, #1 DPS, #1 Bourbier, #2 Support, #2 DPS, #2 Bourbier, #3 Support, #2 DPS<br />
+        S>D>A: #1 Support, #1 DPS, #1 Bourbier, #2 Support, #2 DPS, #2 Bourbier, #3 Support, #3 DPS<br />
         D>S>A double lien : TN1 et TN4 : une seule personne prend les liens. TN1 #1 Support, #1 DPS ; TN4 #3 Support, #3 DPS<br />
         Générique : annonce le numéro de série du Rayon du néant et les directions des liens dans le sens horaire depuis Kefka`,
         cn: `以凯夫卡为基准的连线优先级配置: DPS顺时针, T奶第2顺时针, 泥土第3顺时针<br />
         D>S>A: #1 DPS, #1 T奶, #1 泥土, #2 DPS, #2 T奶, #2 泥土, #3 DPS, #3 T奶<br />
-        S>D>A: #1 T奶, #1 DPS, #1 泥土, #2 T奶, #2 DPS, #2 泥土, #3 T奶, #2 DPS<br />
+        S>D>A: #1 T奶, #1 DPS, #1 泥土, #2 T奶, #2 DPS, #2 泥土, #3 T奶, #3 DPS<br />
         D>S>A 双线: 黑洞1与黑洞4仅1人拿连线。黑洞1 #1 T奶, #1 DPS; 黑洞4 #3 T奶, #3 DPS<br />
         通用: 播报虚无组编号及以凯夫卡为基准顺时针`,
         ko: `케프카 기준 선 우선순위: 딜러는 시계 방향 첫 번째, 탱힐은 두 번째, 혼돈의 진흙 대상자는 세 번째<br />
