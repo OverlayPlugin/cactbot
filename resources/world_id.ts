@@ -55,8 +55,8 @@ const data: Worlds = {
   },
   '23': {
     'dataCenter': {
-      'id': 3,
-      'name': 'Mana',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 23,
     'internalName': 'Asura',
@@ -66,8 +66,8 @@ const data: Worlds = {
   },
   '24': {
     'dataCenter': {
-      'id': 10,
-      'name': 'Meteor',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 24,
     'internalName': 'Belias',
@@ -77,8 +77,8 @@ const data: Worlds = {
   },
   '28': {
     'dataCenter': {
-      'id': 3,
-      'name': 'Mana',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 28,
     'internalName': 'Pandaemonium',
@@ -88,8 +88,8 @@ const data: Worlds = {
   },
   '29': {
     'dataCenter': {
-      'id': 10,
-      'name': 'Meteor',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 29,
     'internalName': 'Shinryu',
@@ -99,8 +99,8 @@ const data: Worlds = {
   },
   '30': {
     'dataCenter': {
-      'id': 10,
-      'name': 'Meteor',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 30,
     'internalName': 'Unicorn',
@@ -110,8 +110,8 @@ const data: Worlds = {
   },
   '31': {
     'dataCenter': {
-      'id': 10,
-      'name': 'Meteor',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 31,
     'internalName': 'Yojimbo',
@@ -121,8 +121,8 @@ const data: Worlds = {
   },
   '32': {
     'dataCenter': {
-      'id': 10,
-      'name': 'Meteor',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 32,
     'internalName': 'Zeromus',
@@ -132,8 +132,8 @@ const data: Worlds = {
   },
   '33': {
     'dataCenter': {
-      'id': 7,
-      'name': 'Light',
+      'id': 6,
+      'name': 'Chaos',
     },
     'id': 33,
     'internalName': 'Twintania',
@@ -143,8 +143,8 @@ const data: Worlds = {
   },
   '34': {
     'dataCenter': {
-      'id': 8,
-      'name': 'Crystal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 34,
     'internalName': 'Brynhildr',
@@ -154,8 +154,8 @@ const data: Worlds = {
   },
   '35': {
     'dataCenter': {
-      'id': 5,
-      'name': 'Primal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 35,
     'internalName': 'Famfrit',
@@ -165,8 +165,8 @@ const data: Worlds = {
   },
   '36': {
     'dataCenter': {
-      'id': 7,
-      'name': 'Light',
+      'id': 6,
+      'name': 'Chaos',
     },
     'id': 36,
     'internalName': 'Lich',
@@ -176,8 +176,8 @@ const data: Worlds = {
   },
   '37': {
     'dataCenter': {
-      'id': 8,
-      'name': 'Crystal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 37,
     'internalName': 'Mateus',
@@ -209,8 +209,8 @@ const data: Worlds = {
   },
   '41': {
     'dataCenter': {
-      'id': 8,
-      'name': 'Crystal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 41,
     'internalName': 'Zalera',
@@ -220,8 +220,8 @@ const data: Worlds = {
   },
   '42': {
     'dataCenter': {
-      'id': 7,
-      'name': 'Light',
+      'id': 6,
+      'name': 'Chaos',
     },
     'id': 42,
     'internalName': 'Zodiark',
@@ -231,8 +231,8 @@ const data: Worlds = {
   },
   '43': {
     'dataCenter': {
-      'id': 2,
-      'name': 'Gaia',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 43,
     'internalName': 'Alexander',
@@ -242,8 +242,8 @@ const data: Worlds = {
   },
   '44': {
     'dataCenter': {
-      'id': 3,
-      'name': 'Mana',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 44,
     'internalName': 'Anima',
@@ -264,8 +264,8 @@ const data: Worlds = {
   },
   '46': {
     'dataCenter': {
-      'id': 2,
-      'name': 'Gaia',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 46,
     'internalName': 'Fenrir',
@@ -275,8 +275,8 @@ const data: Worlds = {
   },
   '47': {
     'dataCenter': {
-      'id': 3,
-      'name': 'Mana',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 47,
     'internalName': 'Hades',
@@ -286,8 +286,8 @@ const data: Worlds = {
   },
   '48': {
     'dataCenter': {
-      'id': 3,
-      'name': 'Mana',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 48,
     'internalName': 'Ixion',
@@ -319,8 +319,8 @@ const data: Worlds = {
   },
   '51': {
     'dataCenter': {
-      'id': 2,
-      'name': 'Gaia',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 51,
     'internalName': 'Ultima',
@@ -330,8 +330,8 @@ const data: Worlds = {
   },
   '52': {
     'dataCenter': {
-      'id': 10,
-      'name': 'Meteor',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 52,
     'internalName': 'Valefor',
@@ -341,8 +341,8 @@ const data: Worlds = {
   },
   '53': {
     'dataCenter': {
-      'id': 5,
-      'name': 'Primal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 53,
     'internalName': 'Exodus',
@@ -363,8 +363,8 @@ const data: Worlds = {
   },
   '55': {
     'dataCenter': {
-      'id': 5,
-      'name': 'Primal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 55,
     'internalName': 'Lamia',
@@ -374,8 +374,8 @@ const data: Worlds = {
   },
   '56': {
     'dataCenter': {
-      'id': 7,
-      'name': 'Light',
+      'id': 6,
+      'name': 'Chaos',
     },
     'id': 56,
     'internalName': 'Phoenix',
@@ -407,8 +407,8 @@ const data: Worlds = {
   },
   '59': {
     'dataCenter': {
-      'id': 2,
-      'name': 'Gaia',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 59,
     'internalName': 'Ifrit',
@@ -418,8 +418,8 @@ const data: Worlds = {
   },
   '60': {
     'dataCenter': {
-      'id': 10,
-      'name': 'Meteor',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 60,
     'internalName': 'Ramuh',
@@ -429,8 +429,8 @@ const data: Worlds = {
   },
   '61': {
     'dataCenter': {
-      'id': 3,
-      'name': 'Mana',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 61,
     'internalName': 'Titan',
@@ -440,8 +440,8 @@ const data: Worlds = {
   },
   '62': {
     'dataCenter': {
-      'id': 8,
-      'name': 'Crystal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 62,
     'internalName': 'Diabolos',
@@ -462,8 +462,8 @@ const data: Worlds = {
   },
   '64': {
     'dataCenter': {
-      'id': 5,
-      'name': 'Primal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 64,
     'internalName': 'Leviathan',
@@ -484,8 +484,8 @@ const data: Worlds = {
   },
   '66': {
     'dataCenter': {
-      'id': 7,
-      'name': 'Light',
+      'id': 6,
+      'name': 'Chaos',
     },
     'id': 66,
     'internalName': 'Odin',
@@ -495,8 +495,8 @@ const data: Worlds = {
   },
   '67': {
     'dataCenter': {
-      'id': 7,
-      'name': 'Light',
+      'id': 6,
+      'name': 'Chaos',
     },
     'id': 67,
     'internalName': 'Shiva',
@@ -517,8 +517,8 @@ const data: Worlds = {
   },
   '69': {
     'dataCenter': {
-      'id': 2,
-      'name': 'Gaia',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 69,
     'internalName': 'Bahamut',
@@ -528,8 +528,8 @@ const data: Worlds = {
   },
   '70': {
     'dataCenter': {
-      'id': 3,
-      'name': 'Mana',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 70,
     'internalName': 'Chocobo',
@@ -572,8 +572,8 @@ const data: Worlds = {
   },
   '74': {
     'dataCenter': {
-      'id': 8,
-      'name': 'Crystal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 74,
     'internalName': 'Coeurl',
@@ -583,8 +583,8 @@ const data: Worlds = {
   },
   '75': {
     'dataCenter': {
-      'id': 8,
-      'name': 'Crystal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 75,
     'internalName': 'Malboro',
@@ -594,8 +594,8 @@ const data: Worlds = {
   },
   '76': {
     'dataCenter': {
-      'id': 2,
-      'name': 'Gaia',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 76,
     'internalName': 'Tiamat',
@@ -605,8 +605,8 @@ const data: Worlds = {
   },
   '77': {
     'dataCenter': {
-      'id': 5,
-      'name': 'Primal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 77,
     'internalName': 'Ultros',
@@ -616,8 +616,8 @@ const data: Worlds = {
   },
   '78': {
     'dataCenter': {
-      'id': 5,
-      'name': 'Primal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 78,
     'internalName': 'Behemoth',
@@ -649,8 +649,8 @@ const data: Worlds = {
   },
   '81': {
     'dataCenter': {
-      'id': 8,
-      'name': 'Crystal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 81,
     'internalName': 'Goblin',
@@ -660,8 +660,8 @@ const data: Worlds = {
   },
   '82': {
     'dataCenter': {
-      'id': 10,
-      'name': 'Meteor',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 82,
     'internalName': 'Mandragora',
@@ -737,8 +737,8 @@ const data: Worlds = {
   },
   '91': {
     'dataCenter': {
-      'id': 8,
-      'name': 'Crystal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 91,
     'internalName': 'Balmung',
@@ -748,8 +748,8 @@ const data: Worlds = {
   },
   '92': {
     'dataCenter': {
-      'id': 2,
-      'name': 'Gaia',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 92,
     'internalName': 'Durandal',
@@ -759,8 +759,8 @@ const data: Worlds = {
   },
   '93': {
     'dataCenter': {
-      'id': 5,
-      'name': 'Primal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 93,
     'internalName': 'Excalibur',
@@ -781,8 +781,8 @@ const data: Worlds = {
   },
   '95': {
     'dataCenter': {
-      'id': 5,
-      'name': 'Primal',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 95,
     'internalName': 'Hyperion',
@@ -792,8 +792,8 @@ const data: Worlds = {
   },
   '96': {
     'dataCenter': {
-      'id': 3,
-      'name': 'Mana',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 96,
     'internalName': 'Masamune',
@@ -814,8 +814,8 @@ const data: Worlds = {
   },
   '98': {
     'dataCenter': {
-      'id': 2,
-      'name': 'Gaia',
+      'id': 1,
+      'name': 'Elemental',
     },
     'id': 98,
     'internalName': 'Ridill',
@@ -858,8 +858,8 @@ const data: Worlds = {
   },
   '402': {
     'dataCenter': {
-      'id': 7,
-      'name': 'Light',
+      'id': 6,
+      'name': 'Chaos',
     },
     'id': 402,
     'internalName': 'Alpha',
@@ -869,8 +869,8 @@ const data: Worlds = {
   },
   '403': {
     'dataCenter': {
-      'id': 7,
-      'name': 'Light',
+      'id': 6,
+      'name': 'Chaos',
     },
     'id': 403,
     'internalName': 'Raiden',
@@ -880,8 +880,8 @@ const data: Worlds = {
   },
   '404': {
     'dataCenter': {
-      'id': 11,
-      'name': 'Dynamis',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 404,
     'internalName': 'Marilith',
@@ -891,8 +891,8 @@ const data: Worlds = {
   },
   '405': {
     'dataCenter': {
-      'id': 11,
-      'name': 'Dynamis',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 405,
     'internalName': 'Seraph',
@@ -902,8 +902,8 @@ const data: Worlds = {
   },
   '406': {
     'dataCenter': {
-      'id': 11,
-      'name': 'Dynamis',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 406,
     'internalName': 'Halicarnassus',
@@ -913,8 +913,8 @@ const data: Worlds = {
   },
   '407': {
     'dataCenter': {
-      'id': 11,
-      'name': 'Dynamis',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 407,
     'internalName': 'Maduin',
@@ -924,8 +924,8 @@ const data: Worlds = {
   },
   '408': {
     'dataCenter': {
-      'id': 11,
-      'name': 'Dynamis',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 408,
     'internalName': 'Cuchulainn',
@@ -935,8 +935,8 @@ const data: Worlds = {
   },
   '409': {
     'dataCenter': {
-      'id': 11,
-      'name': 'Dynamis',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 409,
     'internalName': 'Kraken',
@@ -946,8 +946,8 @@ const data: Worlds = {
   },
   '410': {
     'dataCenter': {
-      'id': 11,
-      'name': 'Dynamis',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 410,
     'internalName': 'Rafflesia',
@@ -957,8 +957,8 @@ const data: Worlds = {
   },
   '411': {
     'dataCenter': {
-      'id': 11,
-      'name': 'Dynamis',
+      'id': 4,
+      'name': 'Aether',
     },
     'id': 411,
     'internalName': 'Golem',
