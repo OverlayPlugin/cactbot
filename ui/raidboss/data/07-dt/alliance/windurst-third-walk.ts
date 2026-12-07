@@ -258,6 +258,7 @@ const promathiaExplosionOutputStrings: OutputStrings = {
   southeast: Outputs.southeast,
   avoidExplosions: {
     en: ' Avoid Puddle Explosions',
+    de: ' Flächenexplosionen ausweichen',
     fr: ' Évitez les explosions de flaques',
     cn: ' 躲避爆炸圈圈',
     ko: ' 장판 폭발 피하기',
@@ -393,6 +394,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         combo: {
           en: '${dir} + ${prox}',
+          de: '${dir} + ${prox}',
           fr: '${dir} + ${prox}',
           cn: '${dir} + ${prox}',
           ko: '${dir} + ${prox}',
@@ -400,18 +402,21 @@ const triggerSet: TriggerSet<Data> = {
         ...cardDirToOutputStrings,
         close: {
           en: 'Get close',
+          de: 'Nah herangehen',
           fr: 'Approchez-vous',
           cn: '靠近',
           ko: '가까이 붙기',
         },
         far: {
           en: 'Get far',
+          de: 'Weit weggehen',
           fr: 'Éloignez-vous',
           cn: '远离',
           ko: '멀리 떨어지기',
         },
         unknown: {
           en: 'Avoid rock crusher',
+          de: 'Steinpresse ausweichen',
           fr: 'Évitez le broyeur de rocher',
           cn: '躲避岩石挤压',
           ko: '바위 압착 피하기',
@@ -495,6 +500,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         combo: {
           en: 'Move ${dir} + ${under}',
+          de: 'Nach ${dir} + ${under}',
           fr: 'Allez ${dir} + ${under}',
           cn: '去${dir} + ${under}',
           ko: '${dir}으로 이동 + ${under}',
@@ -502,6 +508,7 @@ const triggerSet: TriggerSet<Data> = {
         under: Outputs.getUnder,
         unknown: {
           en: 'Move to next circle',
+          de: 'Zum nächsten Kreis',
           fr: 'Allez au cercle suivant',
           cn: '去下一个圈圈',
           ko: '다음 원으로 이동',
@@ -548,6 +555,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         proxAOE: {
           en: 'Avoid Proximity AoEs',
+          de: 'Distanz-AoEs ausweichen',
           fr: 'Évitez les AoE de proximité',
           cn: '远离距离衰减 AOE',
           ko: '거리 감쇠 장판 피하기',
@@ -582,6 +590,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         knockWest: {
           en: 'Knockback west into wall',
+          de: 'Nach Westen in die Wand zurückstoßen lassen',
           fr: 'Poussée vers l\'Ouest contre le mur',
           cn: '向左击退至墙',
           ko: '서쪽 벽으로 넉백',
@@ -597,6 +606,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         knockEast: {
           en: 'Knockback east into wall',
+          de: 'Nach Osten in die Wand zurückstoßen lassen',
           fr: 'Poussée vers l\'Est contre le mur',
           cn: '向右击退至墙',
           ko: '동쪽 벽으로 넉백',
@@ -799,12 +809,14 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         pinwheel: {
           en: 'Pinwheel: Lean ${rot} close',
+          de: 'Windrad: Nah nach ${rot} versetzen',
           fr: 'Moulinette : décaler près ${rot}',
           cn: '旋转焰火：向${rot}侧靠近',
           ko: '회전: ${rot}쪽으로 가까이 붙기',
         },
         cardSafe: {
           en: 'Go ${dir} close',
+          de: 'Nah nach ${dir}',
           fr: 'Allez ${dir} près',
           cn: '去${dir}靠近',
           ko: '${dir} 가까이 붙기',
@@ -814,6 +826,7 @@ const triggerSet: TriggerSet<Data> = {
         ccw: Outputs.counterclockwise,
         unknownSpear: {
           en: 'Avoid spear triangles',
+          de: 'Speerdreiecken ausweichen',
           fr: 'Évitez les triangles de lances',
           cn: '躲避旋转扇形',
           ko: '회전하는 부채꼴 피하기',
@@ -850,6 +863,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         noShields: {
           en: 'Attack only unshielded Gordius',
+          de: 'Nur Gordius ohne Schild angreifen',
           fr: 'Attaquez uniquement le Gordius sans bouclier',
           cn: '只攻击无护盾的戈耳狄系统',
           ko: '보호막 없는 시스템만 공격',
@@ -949,12 +963,14 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         wheelLasers: {
           en: '${out} + ${behind} => avoid lasers',
+          de: '${out} + ${behind} => Lasern ausweichen',
           fr: '${out} + ${behind} => évitez les lasers',
           cn: '${out} + ${behind} => 躲避激光',
           ko: '${out} + ${behind} => 레이저 피하기',
         },
         wheelBlessing: {
           en: '${out} + ${dir}',
+          de: '${out} + ${dir}',
           fr: '${out} + ${dir}',
           cn: '${out} + ${dir}',
           ko: '${out} + ${dir}',
@@ -995,6 +1011,7 @@ const triggerSet: TriggerSet<Data> = {
         },
         bastionLasers: {
           en: '${behind} + ${under} => avoid lasers',
+          de: '${behind} + ${under} => Lasern ausweichen',
           fr: '${behind} + ${under} => évitez les lasers',
           cn: '${behind} + ${under} => 躲避激光',
           ko: '${behind} + ${under} => 레이저 피하기',
@@ -1133,6 +1150,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         avoidAuroral: {
           en: 'Go To Safe Corner',
+          de: 'In die sichere Ecke',
           fr: 'Allez dans le coin sûr',
           cn: '前往安全角落',
           ko: '안전한 구석으로 이동',
@@ -1152,6 +1170,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         avoidBeleaguer: {
           en: 'Dodge 2-1',
+          de: '2-1 ausweichen',
           fr: 'Esquivez 2-1',
           cn: '二穿一躲避',
           ko: '2-1 피하기',
@@ -1167,6 +1186,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         aoePlusStun: {
           en: 'AoE + stun',
+          de: 'AoE + Betäubung',
           fr: 'AoE + étourdissement',
           cn: 'AoE + 眩晕',
           ko: '전체공격 + 기절',
@@ -1351,6 +1371,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         goDown: {
           en: 'Go lower platform',
+          de: 'Auf die untere Plattform',
           fr: 'Allez sur la plateforme basse',
           cn: '去下平台',
           ko: '아래 플랫폼으로 이동',
@@ -1365,6 +1386,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         goUp: {
           en: 'Go upper platform',
+          de: 'Auf die obere Plattform',
           fr: 'Allez sur la plateforme haute',
           cn: '去上平台',
           ko: '위 플랫폼으로 이동',
@@ -1381,6 +1403,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         lightLater: {
           en: 'Light safe later',
+          de: 'Später ist Licht sicher',
           fr: 'Lumière sûre après',
           cn: '稍后光安全',
           ko: '나중에 빛 안전',
@@ -1397,6 +1420,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         darkLater: {
           en: 'Dark safe later',
+          de: 'Später ist Dunkelheit sicher',
           fr: 'Ténèbres sûres après',
           cn: '稍后暗安全',
           ko: '나중에 어둠 안전',
@@ -1417,18 +1441,21 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         upLightSafe: {
           en: 'Up on light platform',
+          de: 'Oben auf die Lichtplattform',
           fr: 'Haut sur la plateforme de lumière',
           cn: '去上光平台',
           ko: '위쪽 빛 플랫폼으로 이동',
         },
         downDarkSafe: {
           en: 'Down on dark platform',
+          de: 'Unten auf die Dunkelplattform',
           fr: 'Bas sur la plateforme de ténèbres',
           cn: '去下暗平台',
           ko: '아래쪽 어둠 플랫폼으로 이동',
         },
         unknownSafe: {
           en: 'Match platform + debuff color',
+          de: 'Plattformfarbe an Debuff anpassen',
           fr: 'Plateforme de la même couleur que le debuff',
           cn: '去 debuff 同色平台',
           ko: '플랫폼과 디버프 색 맞추기',
@@ -1471,6 +1498,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         goUp: {
           en: 'Go upper platform',
+          de: 'Auf die obere Plattform',
           fr: 'Allez sur la plateforme haute',
           cn: '去上平台',
           ko: '위 플랫폼으로 이동',
@@ -1570,6 +1598,7 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         avoidSwords: {
           en: 'Avoid sword cones',
+          de: 'Schwertfächern ausweichen',
           fr: 'Évitez les cônes d\'épées',
           cn: '躲避扇形剑击',
           ko: '검 부채꼴 피하기',
@@ -1580,8 +1609,8 @@ const triggerSet: TriggerSet<Data> = {
   timelineReplace: [
     {
       'locale': 'de',
-      'missingTranslations': true,
       'replaceSync': {
+        'Aw\'aern': 'Aw\'aern',
         'Alexander Resurrected': 'Alexander (?:der|die|das) Wiedererweckt(?:e|er|es|en)',
         'Arcane Sphere': 'arkan(?:e|er|es|en) Sphäre',
         'Empty Thinker': 'leer(?:e|er|es|en) Denker',
@@ -1589,12 +1618,39 @@ const triggerSet: TriggerSet<Data> = {
         'Empty Weeper': 'leer(?:e|er|es|en) Weeper',
         'Gordius System': 'Gordeus-System',
         'Hollow King': 'Hülle des Königs',
+        'Link Of Promathia': 'Promathias Lichtring',
+        'Medusa Swarmsinger': 'Medusa-Schwarmsängerin',
         'Memory Receptacle': 'Speichermedium',
+        'Nemean Lion': 'nemeisch(?:e|er|es|en) Löwe',
         'Promathia': 'Promathia',
+        'Shantotto The Demon': 'Shantotto (?:der|die|das) Schwarz(?:e|er|es|en) Teufel',
         'Shantotto the Demon': 'Shantotto (?:der|die|das) Schwarz(?:e|er|es|en) Teufel',
         'Shinryu Paradox': 'Shinryu',
       },
       'replaceText': {
+        '\\(buster\\)': '(Buster)',
+        '\\(castbar\\)': '(wirken)',
+        '\\(cone\\)': '(Kegel)',
+        '\\(damage\\)': '(Schaden)',
+        '\\(explosion\\)': '(Explosion)',
+        '\\(explosions\\)': '(Explosionen)',
+        '\\(grid\\)': '(Gitter)',
+        '\\(in/out ring\\)': '(Rein/äußerer Ring)',
+        '\\(knockback\\)': '(Rückstoß)',
+        '\\(large\\)': '(Groß)',
+        '\\(left/right\\)': '(Links/Rechts)',
+        '\\(lines\\)': '(Linien)',
+        '\\(medium\\)': '(Medium)',
+        '\\(mid ring\\)': '(mittlerer Ring)',
+        '\\(out/in ring\\)': '(Raus/innerer Ring)',
+        '\\(puddles\\)': '(Flächen)',
+        '\\(raidwide\\)': '(Raidweit)',
+        '\\(right/left\\)': '(Rechts/Links)',
+        '\\(small\\)': '(Klein)',
+        '\\(spread\\)': '(Verteilen)',
+        '\\(spreads\\)': '(Verteilen)',
+        '\\(towers\\)': '(Türme)',
+        '--east/west--': '--Osten/Westen--',
         'Activate': 'Aktivierung',
         'Aero Dynamics': 'Aerodynamik',
         'Atomic Ray': 'Atomstrahlung',
@@ -1602,7 +1658,7 @@ const triggerSet: TriggerSet<Data> = {
         'Auroral Drape': 'Dämmervorhang',
         'Banishga IV': 'Verbannen IV',
         'Bastion of Twilight': 'Bastion der Dämmerung',
-        'Burst': 'Explosion',
+        'Burst': 'Einschlag',
         'Canonize Coordinates': 'Kanonische Koordinaten',
         'Cataclysmic Blade': 'Kataklystische Klinge',
         'Cataclysmic Vortex': 'Kataklystischer Vortex',
@@ -1644,7 +1700,7 @@ const triggerSet: TriggerSet<Data> = {
         'Localized Blizzard': 'Gebündeltes Eis',
         'Malevolent Blessing': 'Böser Segen',
         'Mega Holy': 'Super-Sanctus',
-        '(?<! )Meteor(?!i)': 'Meteo',
+        '(?<! )Meteor(?!i)': 'Meteor',
         'Meteoric Rhyme': 'Unkontrollierbarer Meteor',
         'Painful Pressure': 'Unerbittlicher Druck',
         'Perfect Defense': 'Perfekte Abwehr',

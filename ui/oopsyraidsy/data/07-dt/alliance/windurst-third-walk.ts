@@ -215,6 +215,7 @@ const triggerSet: OopsyTriggerSet<Data> = {
           reportId: matches.targetId,
           text: {
             en: `${matches.target}: Wrong buff`,
+            de: `${matches.target}: Falscher Buff`,
             fr: `${matches.target} : mauvais buff`,
             cn: `${matches.target}: buff 错误`,
             ko: `${matches.target}: 디버프 틀림`,
@@ -234,6 +235,7 @@ const triggerSet: OopsyTriggerSet<Data> = {
           reportId: matches.targetId,
           text: {
             en: `${matches.target}: Wrong buff`,
+            de: `${matches.target}: Falscher Buff`,
             fr: `${matches.target} : mauvais buff`,
             cn: `${matches.target}: buff 错误`,
             ko: `${matches.target}: 디버프 틀림`,
@@ -269,6 +271,7 @@ const triggerSet: OopsyTriggerSet<Data> = {
           reportId: matches.targetId,
           text: {
             en: 'Tower with heal debuff',
+            de: 'Turm mit Heilungs-Debuff',
             fr: 'Tour avec le debuff de soins',
             cn: '带着治疗 debuff 踩塔',
             ko: '회복 디버프 상태에서 탑 밟음',
