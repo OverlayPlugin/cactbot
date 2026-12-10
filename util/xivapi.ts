@@ -15,6 +15,9 @@ import { ConsoleLogger } from './console_logger';
 
 const _XIVAPI_URL = 'https://v2.xivapi.com/api';
 
+// ensure we are using the newest schema from the EXDSchema:latest branch
+const _XIVAPI_SCHEMA = 'exdschema@2:rev:latest';
+
 // Max results returned per query
 // (Not officially documented for the new beta API, but testing confirms this limit.)
 const _XIVAPI_RESULTS_LIMIT = 500;
@@ -87,9 +90,10 @@ export class XivApi {
     while (fetchAgain) {
       currentPage++;
 
-      let url = `${_XIVAPI_URL}/sheet/${sheet}?limit=${_XIVAPI_RESULTS_LIMIT}&fields=${
-        fields.join(',')
-      }`;
+      let url =
+        `${_XIVAPI_URL}/sheet/${sheet}?schema=${_XIVAPI_SCHEMA}&limit=${_XIVAPI_RESULTS_LIMIT}&fields=${
+          fields.join(',')
+        }`;
       if (maxRow > 0) {
         url += `&after=${maxRow}`;
         if (maxSubRow !== undefined)

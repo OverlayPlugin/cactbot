@@ -19,7 +19,8 @@ export type World = {
   name: string;
   region: number;
   userType: number;
-  dataCenter?: DataCenter;
+  physicalDataCenter?: DataCenter;
+  logicalDataCenter?: DataCenter;
   isPublic?: boolean;
 };
 
@@ -46,6 +47,7 @@ const _FIELDS = [
   'Region',
   'UserType',
   'DataCenter.Name',
+  'LogicalDataCenter.Name',
   'IsPublic',
 ];
 
@@ -64,6 +66,7 @@ type ResultWorld = {
     Region?: number;
     UserType?: number;
     DataCenter?: ResultDataCenter;
+    LogicalDataCenter?: ResultDataCenter;
     IsPublic?: boolean;
   };
 };
@@ -81,7 +84,8 @@ type OutputWorld = {
   name: string;
   region: number;
   userType: number;
-  dataCenter?: OutputDataCenter;
+  physicalDataCenter?: OutputDataCenter;
+  logicalDataCenter?: OutputDataCenter;
   isPublic?: boolean;
 };
 
@@ -109,10 +113,12 @@ const assembleData = (apiData: XivApiWorld): OutputWorldIds => {
   const formattedData: OutputWorldIds = {};
 
   for (const data of apiData) {
-    const dcResult = data.fields.DataCenter;
-    if (dcResult === undefined)
+    const physicalDcResult = data.fields.DataCenter;
+    const logicalDcResult = data.fields.LogicalDataCenter;
+    if (physicalDcResult === undefined || logicalDcResult === undefined)
       continue;
-    const dc = scrubDataCenter(dcResult);
+    const physicalDc = scrubDataCenter(physicalDcResult);
+    const logicalDc = scrubDataCenter(logicalDcResult);
 
     const intName = data.fields.InternalName;
     const name = data.fields.Name ?? ''; // filter out empty strings or we get a ton of trash
@@ -132,7 +138,9 @@ const assembleData = (apiData: XivApiWorld): OutputWorldIds => {
       log.debug(`Data missing for ID: ${data.row_id} (Name: ${name}). Ignoring.`);
       continue;
     }
-    log.debug(`Collected world data for ${dc?.name ?? 'no_dc'}:${name} (ID: ${data.row_id})`);
+    log.debug(
+      `Collected world data for ${logicalDc?.name ?? 'no_dc'}:${name} (ID: ${data.row_id})`,
+    );
 
     formattedData[data.row_id.toString()] = {
       id: data.row_id,
@@ -140,7 +148,8 @@ const assembleData = (apiData: XivApiWorld): OutputWorldIds => {
       name: name,
       region: region,
       userType: userType,
-      dataCenter: dc,
+      physicalDataCenter: physicalDc,
+      logicalDataCenter: logicalDc,
       // isPublic: isPublic, - value is always 'true' given the filter above
     };
   }
