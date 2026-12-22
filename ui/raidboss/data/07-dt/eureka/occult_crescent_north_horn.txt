@@ -1944,7 +1944,7 @@ hideall "--sync--"
 
 13474.6 label "oc-many-mouths-central"
 13480.6 "Central Gardening" Ability { id: "B874", source: "Pelekys" }
-13482.3 "--sync--" StartsUsing { id: "B876", source: "Pelekys" } forcejump "oc-many-mouths-noxious-end"
+13488.2 "--sync--" StartsUsing { id: "B876", source: "Pelekys" } forcejump "oc-many-mouths-noxious-end"
 
 13574.6 label "oc-many-mouths-side"
 13580.6 "Side Gardening" Ability { id: "B875", source: "Pelekys" }
