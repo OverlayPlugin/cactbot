@@ -17,6 +17,7 @@ hideall "--sync--"
 ### The Forked Tower: Magic
 # NOTE: Due to Extreme version also sharing data0 parameters and seal parameters, jumps to the
 # start of the timeline will need to be based on abilities
+# NOTE2: Additionally, players could miss first ~15s of the fight if they are not present at time of seal, so extra syncs may be necessary
 #21000.0 "--sync--" ActorControl { command: "80000014", data0: "389" } window 100000,0
 
 ### Two-headed Aevis
