@@ -381,7 +381,7 @@ const triggerSet: TriggerSet<Data> = {
       'replaceSync': {
         'Arch-Eta': '伊塔總領',
         'Chi': '希',
-        'Fan Ail': '凡·艾爾',
+        'Fan Ail': '凡・艾爾',
         'Narrow-rift': '狹縫',
       },
     },

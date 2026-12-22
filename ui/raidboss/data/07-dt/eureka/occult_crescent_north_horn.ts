@@ -83,7 +83,9 @@ const triggerSet: TriggerSet<Data> = {
   zoneId: ZoneId.TheOccultCrescentNorthHorn,
   comments: {
     en: 'Occult Crescent North Horn critical encounter triggers/timeline.',
+    fr: 'Triggers/timeline des combattants critiques de la Corne Nord du Croissant occulte.',
     cn: '蜃景幻界新月岛 北征之章 紧急遭遇战 触发器/时间轴。',
+    ko: '초승달 섬: 북부편 비상 조우 트리거/타임라인',
   },
   timelineFile: 'occult_crescent_north_horn.txt',
   initData: () => ({}),
@@ -202,6 +204,10 @@ const triggerSet: TriggerSet<Data> = {
         'Right-Left Combination/Left-Right Combination': 'Right-Left/Left-Right Combination',
         'Tiny Flare/Tiny Holy': 'Tiny Flare/Holy',
         'Tiny Meteor \\(cast\\)': '--sync--',
+        'Storm\'s Breath/Poison Breath': 'Storm\'s/Poison Breath',
+        'Fire IV/Blizzard IV/Thunder IV': 'Element',
+        'Blizzard IV/Thunder IV/Fire IV': 'Element',
+        'Thunder IV/Fire IV/Blizzard IV': 'Element',
       },
     },
     {

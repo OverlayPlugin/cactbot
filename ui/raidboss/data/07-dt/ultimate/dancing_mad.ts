@@ -8,14 +8,12 @@ import { LocaleText, OutputStrings, TriggerSet } from '../../../../../types/trig
 
 // TODO: P2 Old AAAABBBB plan was found at https://raidplan.io/plan/kj2d734d36es2ugs, would like to find replacement
 // TODO: P3 Better Blackhole no-config support via debuff tracking?
-// TODO: Earlier phase tracking for P5 (counting the jumps to middle?)
 
 type Phase = 'p1' | 'p2' | 'p3' | 'p4' | 'p5';
 const phases: { [id: string]: Phase } = {
   'C24C': 'p2', // Ultimate Embrace, God Kefka
   'C3F7': 'p3', // Aero III Assault (from Kefka), Chaos and Exdeath
   'C2DC': 'p4', // Kefka Says, Kefka with Chaos and Neo Exdeath
-  'BB40': 'p5', // Ultima Repeater, Ultima Kefka
 };
 
 const centerX = 100;
@@ -40,6 +38,7 @@ export interface Data extends RaidbossData {
   };
   // General
   phase: Phase | 'unknown';
+  middleCount: number;
   // Phase 1
   actorPositions: { [id: string]: { x: number; y: number; heading: number } };
   gravenImageCount: number;
@@ -163,11 +162,15 @@ const headMarkerData = {
 const mysteryMagicIceOutputStrings: OutputStrings = {
   trueIce: {
     en: 'Avoid Tell',
+    de: 'Anzeige vermeiden',
+    fr: 'Évitez l\'indice',
     cn: '躲避扇形',
     ko: '예고 피하기',
   },
   fakeIce: {
     en: 'In Cone',
+    de: 'In den Kegel',
+    fr: 'Dans le cône',
     cn: '进入扇形',
     ko: '부채꼴 안으로',
   },
@@ -189,11 +192,15 @@ const mysteryMagicFireOutputStrings: OutputStrings = {
 const mysteryMagicThunderOutputStrings: OutputStrings = {
   trueThunder: {
     en: 'Avoid Tell',
+    de: 'Anzeige vermeiden',
+    fr: 'Évitez l\'indice',
     cn: '躲避直线',
     ko: '예고 피하기',
   },
   fakeThunder: {
     en: 'In Line',
+    de: 'In die Linie',
+    fr: 'Dans la ligne',
     cn: '进入直线',
     ko: '직선 안으로',
   },
@@ -204,21 +211,29 @@ const mysteryMagicIceThunderOutputStrings: OutputStrings = {
   ...mysteryMagicThunderOutputStrings,
   trueIceTrueThunder: {
     en: 'Avoid Tells',
+    de: 'Anzeigen vermeiden',
+    fr: 'Évitez les indices',
     cn: '躲避扇形+直线',
     ko: '예고 다 피하기',
   },
   fakeIceTrueThunder: {
     en: 'Cone (only)',
+    de: 'Nur Kegel',
+    fr: 'Cône (uniquement)',
     cn: '仅扇形',
     ko: '부채꼴만',
   },
   trueIceFakeThunder: {
     en: 'Line (only)',
+    de: 'Nur Linie',
+    fr: 'Ligne (uniquement)',
     cn: '仅直线',
     ko: '직선만',
   },
   fakeIceFakeThunder: {
     en: 'Cone + Line',
+    de: 'Kegel + Linie',
+    fr: 'Cône + Ligne',
     cn: '扇形+直线',
     ko: '부채꼴 + 직선',
   },
@@ -248,36 +263,50 @@ const mysteryMagicLookOutputStrings: OutputStrings = {
 const trapOutputStrings: OutputStrings = {
   you: {
     en: 'YOU',
+    de: 'DIR',
+    fr: 'VOUS',
     cn: '你',
     ko: '나',
   },
   knockbackFrom1: {
     en: 'Knockback from ${players}',
+    de: 'Rückstoß von ${players}',
+    fr: 'Poussée depuis ${players}',
     cn: '被${players}击退',
     ko: '${players}에서 넉백',
   },
   knockbackFrom2: {
     en: 'Knockback from ${players}',
+    de: 'Rückstoß von ${players}',
+    fr: 'Poussée depuis ${players}',
     cn: '被${players}击退',
     ko: '${players}에서 넉백',
   },
   knockbackFrom3: {
     en: 'Knockback from ${players} => Debuffs',
+    de: 'Rückstoß von ${players} => Debuffs',
+    fr: 'Poussée depuis ${players} => Debuffs',
     cn: '被${players}击退 => Debuff',
     ko: '${players}에서 넉백 => 디버프',
   },
   knockbackFrom3Sleep: {
     en: 'Knockback from ${players} => Sleep',
+    de: 'Rückstoß von ${players} => Schlaf',
+    fr: 'Poussée depuis ${players} => Sommeil',
     cn: '被${players}击退 => 睡眠',
     ko: '${players}에서 넉백 => 수면',
   },
   knockbackFrom3Confuse: {
     en: 'Knockback from ${players} => Confuse',
+    de: 'Rückstoß von ${players} => Verwirrung',
+    fr: 'Poussée depuis ${players} => Confusion',
     cn: '被${players}击退 => 混乱',
     ko: '${players}에서 넉백 => 혼란',
   },
   knockbackFromLater: {
     en: 'Knockback from ${players} (later)',
+    de: 'Rückstoß von ${players} (später)',
+    fr: 'Poussée depuis ${players} (après)',
     cn: '被${players}击退 (稍后)',
     ko: '${players}에서 넉백 (나중에)',
   },
@@ -354,16 +383,21 @@ const forsakenOutputStrings: OutputStrings = {
   tower: Outputs.getTowers,
   leftTower: {
     en: 'Left Tower',
+    de: 'Linker Turm',
+    fr: 'Tour gauche',
     cn: '踩左塔',
     ko: '왼쪽 탑',
   },
   rightTower: {
     en: 'Right Tower',
+    de: 'Rechter Turm',
+    fr: 'Tour droite',
     cn: '踩右塔',
     ko: '오른쪽 탑',
   },
   towerOrBeNear: { // Used in even towers with no strategy
     en: '${tower} / ${near}',
+    de: '${tower} / ${near}',
     cn: '${tower} / ${near}',
     ko: '${tower} / ${near}',
   },
@@ -379,21 +413,29 @@ const forsakenOutputStrings: OutputStrings = {
   outOfHitbox: Outputs.outOfHitbox,
   innerHitbox: {
     en: 'Inner Hitbox',
+    de: 'Hitbox innen',
+    fr: 'Hitbox intérieure',
     cn: '目标圈内环',
     ko: '안쪽 히트박스',
   },
   outerHitbox: {
     en: 'Outer Hitbox',
+    de: 'Hitbox außen',
+    fr: 'Hitbox extérieure',
     cn: '目标圈外环',
     ko: '바깥쪽 히트박스',
   },
   cone: {
     en: 'Cone on YOU',
+    de: 'Kegel auf DIR',
+    fr: 'Cône sur VOUS',
     cn: '扇形点名',
     ko: '나에게 부채꼴',
   },
   spread: {
     en: 'Spread on YOU',
+    de: 'Verteilen auf DIR',
+    fr: 'Dispersion sur VOUS',
     cn: '分散点名',
     ko: '나에게 산개징',
   },
@@ -409,154 +451,201 @@ const forsakenOutputStrings: OutputStrings = {
   },
   you: {
     en: 'YOU',
+    de: 'DIR',
+    fr: 'VOUS',
     cn: '你',
     ko: '나',
   },
   beNear: {
     en: 'Be Near',
     de: 'Sei Nahe',
+    fr: 'Restez proche',
     cn: '站近',
     ko: '가까이 있기',
   },
   beFar: {
     en: 'Be Far',
     de: 'Sei Fern',
+    fr: 'Restez loin',
     cn: '站远',
     ko: '멀리 있기',
   },
   stackOnYou: Outputs.stackOnYou,
   stackOnYouLocation: { // Used only in first tower
     en: '${stack} ${location}',
+    de: '${stack} ${location}',
     cn: '${stack} ${location}',
     ko: '${stack} ${location}',
   },
   stackOnPlayer: { // Used only in first tower (role-based)
     en: 'Stack is on ${player}',
+    de: 'Sammeln auf ${player}',
     cn: '分摊点${player}',
     ko: '${player}에게 쉐어',
   },
   stacksOnPlayers: {
     en: 'Stacks on ${players}',
+    de: 'Sammeln auf ${players}',
+    fr: 'Packages sur ${players}',
     cn: '分摊点${players}',
     ko: '${players}에게 쉐어',
   },
   stacksOnPlayersTower: { // Used after first tower for when partner couldn't be found or none config
     en: '${num}${stack} + ${tower}',
+    de: '${num}${stack} + ${tower}',
     cn: '${num}${stack} + ${tower}',
     ko: '${num}${stack} + ${tower}',
   },
   stackOnYouTower: { // Used in first tower only
     en: '${num}${tower} + ${marker}',
+    de: '${num}${tower} + ${marker}',
     cn: '${num}${tower} + ${marker}',
     ko: '${num}${tower} + ${marker}',
   },
   markerOnYouStacksOnPlayers: { // Used only for first tower
     en: '${num}${marker} + ${stacks}',
+    de: '${num}${marker} + ${stacks}',
     cn: '${num}${marker} + ${stacks}',
     ko: '${num}${marker} + ${stacks}',
   },
   markerOnYouTowerOdds: { // Used for Odd Towers (excluding first set)
     en: '${num}${marker} + ${tower} + ${nearfar}',
+    de: '${num}${marker} + ${tower} + ${nearfar}',
     cn: '${num}${marker} + ${tower} + ${nearfar}',
     ko: '${num}${marker} + ${tower} + ${nearfar}',
   },
   markerOnYouTowerEvens: { // Used for Cones + Spreads (no stacks taking the towers)
     en: '${num}${marker} + ${tower} + ${nearfar}',
+    de: '${num}${marker} + ${tower} + ${nearfar}',
     cn: '${num}${marker} + ${tower} + ${nearfar}',
     ko: '${num}${marker} + ${tower} + ${nearfar}',
   },
   baitLeftConeOutOdds: {
     en: '${num}Bait Left Cone Out',
+    de: '${num}Linken Kegel nach außen ködern',
+    fr: '${num}Attirez le cône gauche à l\'extérieur',
     cn: '${num}左扇形向外引导',
     ko: '${num}왼쪽 부채꼴 바깥으로 유도',
   },
   baitLeftConeLeftEvens: {
     en: '${num}Bait Left Cone Left',
+    de: '${num}Linken Kegel links ködern',
+    fr: '${num}Attirez le cône gauche à gauche',
     cn: '${num}左扇形向左引导',
     ko: '${num}왼쪽 부채꼴 왼쪽으로 유도',
   },
   leftStack: {
     en: '${num}Left Stack',
+    de: '${num}Links sammeln',
+    fr: '${num}Package gauche',
     cn: '${num}左分摊',
     ko: '${num}왼쪽 쉐어',
   },
   rightStack: {
     en: '${num}Right Stack',
+    de: '${num}Rechts sammeln',
+    fr: '${num}Package droite',
     cn: '${num}右分摊',
     ko: '${num}오른쪽 쉐어',
   },
   bait: {
     en: '${num}Bait Cone Right or Clone Near',
+    de: '${num}Kegel rechts oder Klon nah ködern',
+    fr: '${num}Attirez le cône à droite ou le clone proche',
     cn: '${num}向右引导扇形或靠近分身',
     ko: '${num}오른쪽 부채꼴 유도 또는 분신 유도',
   },
   baitConeFromPlayer: {
     en: 'Bait Cone from ${player}',
+    de: 'Kegel von ${player} ködern',
+    fr: 'Attirez le cône depuis ${player}',
     cn: '引导${player}的扇形',
     ko: '${player}의 부채꼴 유도',
   },
   spreadWithPlayer: {
     en: 'Spread with ${player}',
+    de: 'Mit ${player} verteilen',
+    fr: 'Dispersion avec ${player}',
     cn: '与${player}分散',
     ko: '${player}와 산개',
   },
   baitCloneOppositeTowers: {
     en: '${num}Bait Clone Opposite Towers Near',
+    de: '${num}Klon gegenüber der Türme nah ködern',
+    fr: '${num}Attirez le clone à l\'opposé des tours, proche',
     cn: '${num}靠近引导塔对面分身',
     ko: '${num}탑 반대쪽에서 분신 가까이 유도',
   },
   mechsBowtie: {
     en: '${num}${mech1} + ${mech2}',
+    de: '${num}${mech1} + ${mech2}',
+    fr: '${num}${mech1} + ${mech2}',
     cn: '${num}${mech1} + ${mech2}',
     ko: '${num}${mech1} + ${mech2}',
   },
   mechs3Bowtie: {
     en: '${num}${mech1} + ${mech2} + ${mech3}',
+    de: '${num}${mech1} + ${mech2} + ${mech3}',
+    fr: '${num}${mech1} + ${mech2} + ${mech3}',
     cn: '${num}${mech1} + ${mech2} + ${mech3}',
     ko: '${num}${mech1} + ${mech2} + ${mech3}',
   },
   numBeNearSpreadBowtie: {
     en: '${num}${near} + ${spread}',
+    de: '${num}${near} + ${spread}',
+    fr: '${num}${near} + ${spread}',
     cn: '${num}${near} + ${spread}',
     ko: '${num}${near} + ${spread}',
   },
   baitLeftConeOutBowtie: {
     en: '${num}Bait Left Cone Out',
+    de: '${num}Linken Kegel nach außen ködern',
+    fr: '${num}Attirez le cône gauche à l\'extérieur',
     cn: '${num}左扇形向外引导',
     ko: '${num}왼쪽 부채꼴 바깥으로 유도',
   },
   baitLeftConeLeftBowtie: {
     en: '${num}Bait Left Cone Left',
+    de: '${num}Linken Kegel links ködern',
+    fr: '${num}Attirez le cône gauche à gauche',
     cn: '${num}左扇形向左引导',
     ko: '${num}왼쪽 부채꼴 왼쪽으로 유도',
   },
   getHitBySpreadRightBowtie: { // Used only in 5th tower for AAAABBBB
     en: '${num}Get Right + Hit by Spread',
+    de: '${num}Nach rechts + Vom Verteilen treffen lassen',
     cn: '${num}向右+吃分散',
     ko: '${num}오른쪽으로 + 산개징 맞기',
   },
   spreadTowersBowtie: { // Used only in last tower for AAAABBBB
     en: '${num}${tower} + ${spread}',
+    de: '${num}${tower} + ${spread}',
     cn: '${num}${tower} + ${spread}',
     ko: '${num}${tower} + ${spread}',
   },
   markerOnYouNoStrategy: { // Odd Towers
     en: '${num}${marker}',
+    de: '${num}${marker}',
     cn: '${num}${marker}',
     ko: '${num}${marker}',
   },
   mechsNoStrategy: {
     en: '${num}${marker} + ${mechs}',
+    de: '${num}${marker} + ${mechs}',
+    fr: '${num}${marker} + ${mechs}',
     cn: '${num}${marker} + ${mechs}',
     ko: '${num}${marker} + ${mechs}',
   },
   baitNoStrategy: { // No marker and no strategy was selected
     en: '${num}Bait Cone or Clone Near',
+    de: '${num}Kegel oder Klon nah ködern',
     cn: '${num}引导扇形或靠近分身',
     ko: '${num}부채꼴 유도 또는 분신 유도',
   },
   baitConeOrStackNoStrategy: {
     en: '${num}Bait Cone or Stack',
+    de: '${num}Kegel ködern oder stacken',
+    fr: '${num}Attirez le cône ou package',
     cn: '${num}引导扇形或分摊',
     ko: '${num}부채꼴 유도 또는 쉐어',
   },
@@ -588,124 +677,172 @@ const boaOutputStrings: OutputStrings = {
   out: Outputs.out,
   moveBossThenMech: {
     en: 'Move ${boss} => ${mech}',
+    de: 'Bewege ${boss} => ${mech}',
+    fr: 'Déplacez ${boss} => ${mech}',
     cn: '向 ${boss} 移动 => ${mech}',
     ko: '${boss} 이동 => ${mech}',
   },
   exdeathMiddle: {
     en: '${exdeath} Middle',
+    de: '${exdeath} Mitte',
+    fr: '${exdeath} au milieu',
     cn: '${exdeath} 中间',
     ko: '${exdeath} 중앙',
   },
   chaosDir: {
     en: '${chaos} to ${dir}',
+    de: '${chaos} nach ${dir}',
+    fr: '${chaos} vers ${dir}',
     cn: '${chaos} 向 ${dir}',
     ko: '${chaos} ${dir}으로',
   },
   moveExdeathThenMech: {
     en: 'Move ${exdeath} to ${long} => ${mech}',
+    de: '${exdeath} nach ${long} => ${mech}',
+    fr: 'Déplacez ${exdeath} vers ${long} => ${mech}',
     cn: '向 ${exdeath} 移动 ${long} => ${mech}',
     ko: '${exdeath} ${long}쪽 이동 => ${mech}',
   },
   crystals: {
     en: '${short} => ${long} => ${wind} (later)',
+    de: '${short} => ${long} => ${wind} (später)',
+    fr: '${short} => ${long} => ${wind} (après)',
     cn: '${short} => ${long} => ${wind} (稍后)',
     ko: '${short} => ${long} => ${wind} (나중)',
   },
   shortLongCrystals: {
     en: '${short} => ${long}',
+    de: '${short} => ${long}',
+    fr: '${short} => ${long}',
     cn: '${short} => ${long}',
     ko: '${short} => ${long}',
   },
   crystalsMech: {
     en: '${crystals}; ${mech}',
+    de: '${crystals}; ${mech}',
+    fr: '${crystals} ; ${mech}',
     cn: '${crystals}; ${mech}',
     ko: '${crystals}; ${mech}',
   },
   fire: {
     en: 'Fire ${dir}',
+    de: 'Feuer ${dir}',
+    fr: 'Feu ${dir}',
     cn: '火 ${dir}',
     ko: '불 ${dir}',
   },
   water: {
     en: 'Water ${dir}',
+    de: 'Wasser ${dir}',
+    fr: 'Eau ${dir}',
     cn: '水 ${dir}',
     ko: '물 ${dir}',
   },
   wind: {
     en: 'Wind ${dir}',
+    de: 'Wind ${dir}',
+    fr: 'Vent ${dir}',
     cn: '风 ${dir}',
     ko: '바람 ${dir}',
   },
   tail: {
     en: 'Face ${name}',
+    de: 'Zu ${name} schauen',
+    fr: 'Faites face à ${name}',
     cn: '面向 ${name}',
     ko: '${name} 바라보기',
   },
   head: Outputs.lookAwayFromTarget,
   you: {
     en: 'YOU',
+    de: 'DIR',
+    fr: 'VOUS',
     cn: '你',
     ko: '나',
   },
   baitFireDonut: {
     en: 'Bait Fire Donut',
+    de: 'Feuer-Donut ködern',
+    fr: 'Attirez le donut de feu',
     cn: '引导火月环',
     ko: '불 도넛 유도',
   },
   baitWaterAoe: {
     en: 'Bait Water AOE',
+    de: 'Wasser-AOE ködern',
+    fr: 'Attirez l\'AoE d\'eau',
     cn: '引导水AOE',
     ko: '물 장판 유도',
   },
   baitCrystal: {
     en: 'Bait ${crystal} ${inout}',
+    de: '${crystal} ${inout} ködern',
+    fr: 'Attirez ${crystal} ${inout}',
     cn: '引导 ${crystal} ${inout}',
     ko: '${crystal} ${inout} 유도',
   },
   fireOnPlayersCrystalDirNum: {
     en: '${spread}/${dir} => ${bait}',
+    de: '${spread}/${dir} => ${bait}',
+    fr: '${spread}/${dir} => ${bait}',
     cn: '${spread}/${dir} => ${bait}',
     ko: '${spread}/${dir} => ${bait}',
   },
   fireOnPlayers: {
     en: 'Spread on ${players}',
+    de: 'Spread auf ${players}',
+    fr: 'Dispersion sur ${players}',
     cn: '分散点 ${players}',
     ko: '${players}에게 산개징',
   },
   waterOnPlayersCrystalDirNum: {
     en: '${donut}/${dir} => ${bait}',
+    de: '${donut}/${dir} => ${bait}',
+    fr: '${donut}/${dir} => ${bait}',
     cn: '${donut}/${dir} => ${bait}',
     ko: '${donut}/${dir} => ${bait}',
   },
   waterOnPlayers: {
     en: 'Donut on ${players}',
+    de: 'Donut auf ${players}',
+    fr: 'Donut sur ${players}',
     cn: '月环点 ${players}',
     ko: '${players}에게 도넛징',
   },
   mechThenMech: {
     en: '${mech1} => ${mech2}',
+    de: '${mech1} => ${mech2}',
+    fr: '${mech1} => ${mech2}',
     cn: '${mech1} => ${mech2}',
     ko: '${mech1} => ${mech2}',
   },
   getMiddleNearPlayer: {
     en: 'Get Middle Near ${player}',
+    de: 'Mitte nahe ${player}',
+    fr: 'Allez au milieu près de ${player}',
     cn: '去中间靠近 ${player}',
     ko: '${player} 근처 중앙으로',
   },
   getHitByDonut: Outputs.goIntoMiddle,
   knockbackToDir: {
     en: 'Knockback to ${dir} ${facing}',
+    de: 'Rückstoß nach ${dir} ${facing}',
+    fr: 'Poussée vers ${dir} ${facing}',
     cn: '向 ${dir} 击退 ${facing}',
     ko: '${dir}으로 넉백 ${facing}',
   },
   beNearWind: {
     en: 'Be Near ${dir}',
+    de: 'Nahe ${dir}',
+    fr: 'Restez proche ${dir}',
     cn: '靠近 ${dir}',
     ko: '${dir} 근처로',
   },
   stackPartner: Outputs.stackPartner,
   donutLater: {
     en: 'Donut (later)',
+    de: 'Donut (später)',
+    fr: 'Donut (après)',
     cn: '月环 (稍后)',
     ko: '도넛 (나중)',
   },
@@ -719,11 +856,15 @@ const boaOutputStrings: OutputStrings = {
   },
   beNearExdeath: {
     en: 'Be Near ${name}',
+    de: 'Nahe ${name}',
+    fr: 'Restez proche de ${name}',
     cn: '靠近 ${name}',
     ko: '${name} 근처로',
   },
   baitJump: {
     en: 'Bait Jump',
+    de: 'Sprung ködern',
+    fr: 'Attirez le saut',
     cn: '引导跳',
     ko: '점프 유도',
   },
@@ -767,71 +908,98 @@ const blackHoleOutputStrings: OutputStrings = {
   },
   getDirTether: {
     en: '${num}Get ${dir} Tether',
+    de: '${num}Nimm ${dir} Verbindung',
+    fr: '${num}Prenez le lien ${dir}',
     cn: '${num} 接 ${dir} 线',
     ko: '${num}${dir} 선 가져오기',
   },
   getDirTethers: {
     en: '${num}Get ${dir1}/${dir2} Tethers',
+    de: '${num} Nimm ${dir1}/${dir2} Verbindungen',
+    fr: '${num}Prenez les liens ${dir1}/${dir2}',
     cn: '${num} 接 ${dir1}/${dir2} 线',
     ko: '${num}${dir1}/${dir2} 선 가져오기',
   },
   getBothTethers: { // Instead of Clockwise 1/Clockwise 2
     en: '${num}Get Both Tethers',
+    de: '${num}Nimm Beide Verbindungen',
     cn: '${num} 接两条线',
     ko: '${num}선 둘 다 가져오기',
   },
   keepTether: {
     en: '${num}Keep Tether',
+    de: '${num} Verbindung behalten',
+    fr: '${num}Gardez le lien',
     cn: '${num} 保持线',
     ko: '${num}선 유지',
   },
   passTether: {
     en: '${num}Pass Tether',
+    de: '${num} Verbindung weitergeben',
+    fr: '${num}Passez le lien',
     cn: '${num} 传递线',
     ko: '${num}선 넘기기',
   },
   clockwiseOne: {
     en: 'Clockwise 1',
+    de: 'Im Uhrzeigersinn 1',
+    fr: 'Sens horaire 1',
     cn: '顺时针 1',
     ko: '시계방향 1',
   },
   clockwiseTwo: {
     en: 'Clockwise 2',
+    de: 'Im Uhrzeigersinn 2',
+    fr: 'Sens horaire 2',
     cn: '顺时针 2',
     ko: '시계방향 2',
   },
   clockwiseThree: { // Player could change this to CCW 1
     en: 'Clockwise 3',
+    de: 'Im Uhrzeigersinn 3',
+    fr: 'Sens horaire 3',
     cn: '顺时针 3',
     ko: '시계방향 3',
   },
   middleThenGetDirTether: {
     en: '${num}Middle => Get ${dir} Tether',
+    de: '${num}Mitte => Nimm ${dir} Verbindung',
+    fr: '${num}Milieu => Prenez le lien ${dir}',
     cn: '${num} 中间 => 接 ${dir} 线',
     ko: '${num}중앙 => ${dir} 선 가져오기',
   },
   middleThenGetDirTethers: {
     en: '${num}Middle => Get ${dir1}/${dir2} Tethers',
+    de: '${num}Mitte => Nimm ${dir1}/${dir2} Verbindungen',
+    fr: '${num}Milieu => Prenez les liens ${dir1}/${dir2}',
     cn: '${num} 中间 => 接 ${dir1}/${dir2} 线',
     ko: '${num}중앙 => ${dir1}/${dir2} 선 가져오기',
   },
   middleThenGetBothTethers: {
     en: '${num}Middle => Get Both Tethers',
+    de: '${num}Mitte => Nimm Beide Verbindungen',
+    fr: '${num}Milieu => Prenez les deux liens',
     cn: '${num} 中间 => 接两条线',
     ko: '${num}중앙 => 선 둘 다 가져오기',
   },
   oneBlackHole: {
     en: '${num}${dir}',
+    de: '${num}${dir}',
+    fr: '${num}${dir}',
     cn: '${num}${dir}',
     ko: '${num}${dir}',
   },
   twoBlackHoles: {
     en: '${num}${dir1}/${dir2}',
+    de: '${num}${dir1}/${dir2}',
+    fr: '${num}${dir1}/${dir2}',
     cn: '${num}${dir1}/${dir2}',
     ko: '${num}${dir1}/${dir2}',
   },
   threeBlackHoles: {
     en: '${num}${dir1}/${dir2}/${dir3}',
+    de: '${num}${dir1}/${dir2}/${dir3}',
+    fr: '${num}${dir1}/${dir2}/${dir3}',
     cn: '${num}${dir1}/${dir2}/${dir3}',
     ko: '${num}${dir1}/${dir2}/${dir3}',
   },
@@ -848,6 +1016,14 @@ const triggerSet: TriggerSet<Data> = {
           `Outputs up to 12 locations to drop first arrow. Second call will be relative to first<br />
           Clockwise: <a href="https://pastebin.com/7fs57PyQ" target="_blank">Kefka Bin</a><br />
           Filipino Box: <a href="https://raidplan.io/plan/5rf2uhud5ztsbud5" target="_blank">Raidplan</a><br />`,
+        de:
+          `Gibt bis zu 12 Positionen zum Ablegen des ersten Pfeils aus. Der zweite Ausruf bezieht sich auf den ersten.<br />
+          Im Uhrzeigersinn: <a href="https://pastebin.com/7fs57PyQ" target="_blank">Kefka Bin</a><br />
+          Filipino Box: <a href="https://raidplan.io/plan/5rf2uhud5ztsbud5" target="_blank">Raidplan</a><br />`,
+        fr:
+          `Annonce jusqu'à 12 positions pour déposer la première flèche. Le second appel sera relatif au premier<br />
+          Sens horaire : <a href="https://pastebin.com/7fs57PyQ" target="_blank">Kefka Bin</a><br />
+          Filipino Box: <a href="https://raidplan.io/plan/5rf2uhud5ztsbud5" target="_blank">Raidplan</a><br />`,
         cn: `输出最多12个首个箭头放置的位置。第二次将相对于首个位置播报<br />
           顺时针: <a href="https://pastebin.com/7fs57PyQ" target="_blank">Kefka Bin</a><br />
           Filipino Box: <a href="https://raidplan.io/plan/5rf2uhud5ztsbud5" target="_blank">Raidplan</a><br />`,
@@ -857,6 +1033,8 @@ const triggerSet: TriggerSet<Data> = {
       },
       name: {
         en: 'P1 Graven Image 3 Tele-Portent Strategy',
+        de: 'P1 Göttliche Statue 3 Tückischer Teleport Strategie',
+        fr: 'Stratégie P1 Statue divine 3 Téléportation perfide',
         cn: 'P1众神之像3传送策略',
         ko: '1페이즈 신들의 상 3 텔레포 전략',
       },
@@ -866,6 +1044,11 @@ const triggerSet: TriggerSet<Data> = {
           'Clockwise Big Box': 'clockwise',
           'Filipino Box (Intercardinals)': 'filipino',
           'Call Debuffs only': 'none',
+        },
+        de: {
+          'Uhrzeigersinn um die Arena plazieren.': 'clockwise',
+          'Pfeile in 4 kleinen Boxen in den interkardinalen plazieren': 'filipino',
+          'Nur Debuffs nennen': 'none',
         },
         cn: {
           '顺时针大圈': 'clockwise',
@@ -888,6 +1071,18 @@ const triggerSet: TriggerSet<Data> = {
           Modified ABBA: <a href="https://raidplan.io/plan/b5tgewax4kb746sf" target="_blank">Raidplan</a><br />
           Bowtie AAAABBBB 4/4: Using same priority as the kroxy-rinon. (Will require Tank LB3)<br />
           Default will be Cones + Support Stack Left and Spread + DPS Stack Right, relative towers to facing in`,
+        de:
+          `Es sollten zwei Gruppen mit je vier Spielern gebildet werden; wählt die Reihenfolge für das Abwehren der Türme.
+          Kroxy-Rinon 3/4/1: <a href="https://pastebin.com/7fs57PyQ" target="_blank">Kefka Bin</a><br \>
+          Modified ABBA: <a href="https://raidplan.io/plan/b5tgewax4kb746sf" target="_blank">Raidplan</a><br \>
+          Bowtie: <a href="https://raidplan.io/plan/kj2d734d36es2ugs" target="_blank">Raidplan</a> (Erfordert Tank LB3)<br \>
+          Generell gilt: Kegel + Support-Stack links und Verteilen + DPS-Stack rechts, relativ zu den Türmen, in deren Richtung man blickt.`,
+        fr:
+          `Il doit y avoir deux groupes de quatre joueurs, choisissez l'ordre de prise des tours<br />
+          Kroxy-Rinon 3/4/1: <a href="https://pastebin.com/7fs57PyQ" target="_blank">Kefka Bin</a><br />
+          ABBA modifié : <a href="https://raidplan.io/plan/b5tgewax4kb746sf" target="_blank">Raidplan</a><br />
+          Bowtie AAAABBBB 4/4 : utilise la même priorité que Kroxy-Rinon. (Nécessite la LB3 Tank)<br />
+          Par défaut : Cônes + Package Support à gauche et Dispersion + Package DPS à droite, tours relatives à l'orientation vers l'intérieur`,
         cn: `玩家分为两个四人小组，选择踩塔顺序<br />
           Kroxy-Rinon 3/4/1: <a href="https://pastebin.com/7fs57PyQ" target="_blank">Kefka Bin</a><br />
           改良 ABBA: <a href="https://raidplan.io/plan/b5tgewax4kb746sf" target="_blank">Raidplan</a><br />
@@ -901,6 +1096,8 @@ const triggerSet: TriggerSet<Data> = {
       },
       name: {
         en: 'P2 Forsaken Strategy',
+        de: 'P2 Verloren Strategie',
+        fr: 'Stratégie P2 Cataclysme',
         cn: 'P2遗弃末世策略',
         ko: '2페이즈 행방불명 전략',
       },
@@ -911,6 +1108,12 @@ const triggerSet: TriggerSet<Data> = {
           'ABBAABBA (1/2/2/2/1), Modified': 'abba',
           'AAAABBBB (4/4), Bowtie': 'bowtie',
           'Generic Calls': 'none',
+        },
+        de: {
+          'AAABBBBA (3/4/1), Kroxy-Rinon': 'kroxy-rinon',
+          'ABBAABBA (1/2/2/2/1) Modified': 'abba',
+          'AAAABBBB (4/4) Bowtie': 'bowtie',
+          'Generischer Ausruf.': 'none',
         },
         cn: {
           'AAABBBBA (3/4/1), Kroxy-Rinon': 'kroxy-rinon',
@@ -934,6 +1137,14 @@ const triggerSet: TriggerSet<Data> = {
           `Tank LB3: Ranged players bait Short => Long Crystal, party resolves debuffs at Wind Crystal. Role stack the wind baits after Vacuum Wave<br />
         Entropy/Dynamic Fluid Bait (Default): Follows <a href="https://raidplan.io/plan/9assfrb4fcvwat9e" target="_blank">SG3K Raidplan</a>: Entropy/Fluid bait their crystals and get hit by crystal's aoe<br />
         None: Only calls debuffs and locations`,
+        de:
+          `Tank-LB3: Fernkämpfer ködern kurzer => langer Kristall, die Gruppe löst die Debuffs am Windkristall. Rollen-Stacks für die Windköder nach Vacuum Wave.<br />
+        Entropie-/Dynamic-Fluid-Köder (Standard): Folgt dem <a href="https://raidplan.io/plan/9assfrb4fcvwat9e" target="_blank">SG3K-Raidplan</a>: Entropie/Fluid ködern ihre Kristalle und lassen sich von deren AoE treffen.<br />
+        Keine: Nennt nur Debuffs und Positionen.`,
+        fr:
+          `LB3 Tank : les joueurs à distance attirent le cristal court => long, le groupe résout les debuffs au cristal de Vent. Package par rôle des appâts de vent après Vague de vide<br />
+        Attirer Entropie/Eaux du chaos (par défaut) : suit le <a href="https://raidplan.io/plan/9assfrb4fcvwat9e" target="_blank">SG3K Raidplan</a>: Entropie/Eaux du chaos attirent leurs cristaux et sont touchés par l'AoE du cristal<br />
+        Aucun : annonce uniquement les debuffs et les positions`,
         cn: `坦克 LB3: 远程玩家诱导短 => 长水晶，小队在风水晶处理debuff。真空波动画后按职能分摊风诱导。<br />
         混沌涡旋/混沌之水诱导(默认): 遵循 <a href="https://raidplan.io/plan/9assfrb4fcvwat9e" target="_blank">SG3K Raidplan</a>: 混沌涡旋/混沌之水各自水晶诱导并吃水晶AOE<br />
         无: 仅播报debuff和位置。`,
@@ -944,6 +1155,8 @@ const triggerSet: TriggerSet<Data> = {
       },
       name: {
         en: 'P3 Bowels of Agony Strategy',
+        de: 'P3 Strategie für Quälende Eingeweide',
+        fr: 'Stratégie P3 Entrailles de l\'agonie',
         cn: 'P3 深层痛楚策略',
         ko: '3페이즈 고통의 심핵 전략',
       },
@@ -953,6 +1166,11 @@ const triggerSet: TriggerSet<Data> = {
           'Tank LB3': 'lb3',
           'Entropy/Dynamic Fluid Bait': 'sg3k',
           'Generic Calls': 'none',
+        },
+        de: {
+          'Tank-LB3': 'lb3',
+          'Entropie-/Dynamic-Fluid-Köder': 'sg3k',
+          'Generische Ausrufe': 'none',
         },
         cn: {
           '坦克 LB3': 'lb3',
@@ -971,11 +1189,16 @@ const triggerSet: TriggerSet<Data> = {
       id: 'accretion',
       comment: {
         en: `Order in which players will be told to heal for resolving Accretion debuffs`,
+        de: `Reihenfolge, in der Spieler zum Heilen der Chaossumpf-Debuffs aufgefordert werden`,
+        fr:
+          `Ordre dans lequel les joueurs devront se soigner pour résoudre les debuffs Bourbier du chaos`,
         cn: `处理泥土 debuffs 时提示玩家治疗的顺序`,
         ko: `혼돈의 진흙 디버프를 처리하기 위해 회복할 플레이어 순서입니다.`,
       },
       name: {
         en: 'P3 Accretion Heal Order',
+        de: 'P3 Chaossumpf-Heilreihenfolge',
+        fr: 'Ordre de soin P3 Bourbier du chaos',
         cn: 'P3 泥土治疗顺序',
         ko: '3페이즈 혼돈의 진흙 회복 순서',
       },
@@ -984,6 +1207,10 @@ const triggerSet: TriggerSet<Data> = {
         en: {
           'First In Line => Second In Line': 'line',
           'Healer => DPS': 'role',
+        },
+        de: {
+          'Erste Reihe => Zweite Reihe': 'line',
+          'Heiler => DPS': 'role',
         },
         cn: {
           '第一行 => 第二行': 'line',
@@ -1002,12 +1229,24 @@ const triggerSet: TriggerSet<Data> = {
         en:
           `Tether priority configured relative to Kefka: DPS CW, Support 2nd CW, Accretion 3rd CW<br />
         D>S>A: #1 DPS, #1 Support, #1 Accretion, #2 DPS, #2 Support, #2 Accretion, #3 DPS, #3 Support<br />
-        S>D>A: #1 Support, #1 DPS, #1 Accretion, #2 Support, #2 DPS, #2 Accretion, #3 Support, #2 DPS<br />
+        S>D>A: #1 Support, #1 DPS, #1 Accretion, #2 Support, #2 DPS, #2 Accretion, #3 Support, #3 DPS<br />
         D>S>A Double Tether: BH1 & BH 4 only 1 person grab tethers. BH1 #1 Support, #1 DPS; BH4 #3 Support, #3 DPS<br />
         Generic: Calls the Nothingness set number and tether directions in CW order from Kefka`,
+        de:
+          `Verbindungspriorität relativ zu Kefka: DPS im Uhrzeigersinn, Support an zweiter Stelle, Chaossumpf an dritter Stelle.<br />
+        D>S>A: #1 DPS, #1 Support, #1 Chaossumpf, #2 DPS, #2 Support, #2 Chaossumpf, #3 DPS, #3 Support<br />
+        S>D>A: #1 Support, #1 DPS, #1 Chaossumpf, #2 Support, #2 DPS, #2 Chaossumpf, #3 Support, #3 DPS<br />
+        D>S>A Doppelverbindung: Bei BH1 und BH4 nimmt nur eine Person beide Verbindungen. BH1: #1 Support, #1 DPS; BH4: #3 Support, #3 DPS<br />
+        Generisch: Nennt die Nothingness-Setnummer und die Verbindungsrichtungen im Uhrzeigersinn ab Kefka.`,
+        fr:
+          `Priorité des liens configurée relativement à Kefka : DPS sens horaire, Support 2e sens horaire, Bourbier du chaos 3e sens horaire<br />
+        D>S>A: #1 DPS, #1 Support, #1 Bourbier, #2 DPS, #2 Support, #2 Bourbier, #3 DPS, #3 Support<br />
+        S>D>A: #1 Support, #1 DPS, #1 Bourbier, #2 Support, #2 DPS, #2 Bourbier, #3 Support, #3 DPS<br />
+        D>S>A double lien : TN1 et TN4 : une seule personne prend les liens. TN1 #1 Support, #1 DPS ; TN4 #3 Support, #3 DPS<br />
+        Générique : annonce le numéro de série du Rayon du néant et les directions des liens dans le sens horaire depuis Kefka`,
         cn: `以凯夫卡为基准的连线优先级配置: DPS顺时针, T奶第2顺时针, 泥土第3顺时针<br />
         D>S>A: #1 DPS, #1 T奶, #1 泥土, #2 DPS, #2 T奶, #2 泥土, #3 DPS, #3 T奶<br />
-        S>D>A: #1 T奶, #1 DPS, #1 泥土, #2 T奶, #2 DPS, #2 泥土, #3 T奶, #2 DPS<br />
+        S>D>A: #1 T奶, #1 DPS, #1 泥土, #2 T奶, #2 DPS, #2 泥土, #3 T奶, #3 DPS<br />
         D>S>A 双线: 黑洞1与黑洞4仅1人拿连线。黑洞1 #1 T奶, #1 DPS; 黑洞4 #3 T奶, #3 DPS<br />
         通用: 播报虚无组编号及以凯夫卡为基准顺时针`,
         ko: `케프카 기준 선 우선순위: 딜러는 시계 방향 첫 번째, 탱힐은 두 번째, 혼돈의 진흙 대상자는 세 번째<br />
@@ -1018,6 +1257,8 @@ const triggerSet: TriggerSet<Data> = {
       },
       name: {
         en: 'P3 Black Hole Order',
+        de: 'P3 Schwarzloch-Reihenfolge',
+        fr: 'Ordre P3 Trou noir',
         cn: 'P3 黑洞顺序',
         ko: '3페이즈 블랙홀 순서',
       },
@@ -1028,6 +1269,12 @@ const triggerSet: TriggerSet<Data> = {
           'S>D>A': 'sda',
           'D>S>A Double Tether': 'modified',
           'Generic calls': 'none',
+        },
+        de: {
+          'D>S>A': 'dsa',
+          'S>D>A': 'sda',
+          'D>S>A Doppelverbindung': 'modified',
+          'Generische Ausrufe': 'none',
         },
         cn: {
           'D>S>A': 'dsa',
@@ -1048,11 +1295,15 @@ const triggerSet: TriggerSet<Data> = {
       id: 'blackHoleTether',
       comment: {
         en: `Whether to call true north or clockwise number from Kefka`,
+        de: `Ob Himmelsrichtungen oder die Nummer im Uhrzeigersinn ab Kefka ausgerufen werden`,
+        fr: `Annoncer le vrai Nord ou le numéro dans le sens horaire depuis Kefka`,
         cn: `以真北或凯夫卡顺时针编号进行播报`,
         ko: `절대 방위와 케프카 기준 시계 방향 번호 중 사용할 알림을 선택합니다.`,
       },
       name: {
         en: 'P3 Black Hole Tether True North or Clockwise Number',
+        de: 'P3 Schwarzloch-Verbindung: Himmelsrichtung oder Nummer im Uhrzeigersinn',
+        fr: 'Lien Trou noir P3 : vrai Nord ou numéro horaire',
         cn: 'P3 黑洞连线真北或顺时针编号',
         ko: '3페이즈 블랙홀 선 절대 방위 또는 시계 방향 번호',
       },
@@ -1061,6 +1312,10 @@ const triggerSet: TriggerSet<Data> = {
         en: {
           'True North': 'true',
           'Clockwise Number': 'clock',
+        },
+        de: {
+          'Himmelsrichtungen': 'true',
+          'Nummer im Uhrzeigersinn': 'clock',
         },
         cn: {
           '真北': 'true',
@@ -1078,6 +1333,7 @@ const triggerSet: TriggerSet<Data> = {
   initData: () => {
     return {
       phase: 'p1',
+      middleCount: 0,
       // Phase 1
       actorPositions: {},
       gravenImageCount: 0,
@@ -1124,10 +1380,23 @@ const triggerSet: TriggerSet<Data> = {
   },
   triggers: [
     {
-      id: 'DMU Phase Tracker',
+      id: 'DMU Phase 1-4 Tracker',
       type: 'StartsUsing',
       netRegex: { id: Object.keys(phases) },
       run: (data, matches) => data.phase = phases[matches.id] ?? 'unknown',
+    },
+    {
+      id: 'DMU Phase 5 Tracker',
+      // Ultimate Kefka
+      // Track jumps to middle for earlier P5 and Ultima Upsurge
+      // Rather than using BB40 Ultima Repeater
+      type: 'Ability',
+      netRegex: { id: 'C3FD', source: 'Kefka', capture: false },
+      run: (data) => {
+        data.middleCount = data.middleCount + 1;
+        if (data.middleCount === 5)
+          data.phase = 'p5';
+      },
     },
     {
       id: 'DMU ActorSetPos Tracker',
@@ -1172,11 +1441,14 @@ const triggerSet: TriggerSet<Data> = {
         avoidCleaves: Outputs.avoidTankCleaves,
         cleaveOnPlayer: {
           en: 'Tank Cleave on ${player}',
+          de: 'Tank Cleave auf ${player}',
+          fr: 'Tank cleave sur ${player}',
           cn: '坦克顺劈点${player}',
           ko: '${player}에게 광역 탱버',
         },
         cleaveSwap: { // Defaulting to same output as cleaveOnPlayer
           en: 'Tank Cleave on ${player}',
+          de: 'Tank Cleave auf ${player}',
           cn: '坦克顺劈点${player}',
           ko: '${player}에게 광역 탱버',
         },
@@ -1337,21 +1609,29 @@ const triggerSet: TriggerSet<Data> = {
         ...mysteryMagicFireOutputStrings,
         stackTrueIce: {
           en: '${mech} + ${ice}',
+          de: '${mech} + ${ice}',
+          fr: '${mech} + ${ice}',
           cn: '${mech} + ${ice}',
           ko: '${mech} + ${ice}',
         },
         stackFakeIce: {
           en: '${mech} + ${ice}',
+          de: '${mech} + ${ice}',
+          fr: '${mech} + ${ice}',
           cn: '${mech} + ${ice}',
           ko: '${mech} + ${ice}',
         },
         spreadTrueIce: {
           en: '${mech} + ${ice}',
+          de: '${mech} + ${ice}',
+          fr: '${mech} + ${ice}',
           cn: '${mech} + ${ice}',
           ko: '${mech} + ${ice}',
         },
         spreadFakeIce: {
           en: '${mech} + ${ice}',
+          de: '${mech} + ${ice}',
+          fr: '${mech} + ${ice}',
           cn: '${mech} + ${ice}',
           ko: '${mech} + ${ice}',
         },
@@ -1436,6 +1716,8 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         waveCannonLine: {
           en: 'E/W Spread',
+          de: 'O/W Verteilen',
+          fr: 'Dispersion E/O',
           cn: '左/右分散',
           ko: '동/서 산개',
         },
@@ -1482,6 +1764,8 @@ const triggerSet: TriggerSet<Data> = {
           },
           extra: {
             en: 'Extra Tower',
+            de: 'Extra Turm',
+            fr: 'Tour supplémentaire',
             cn: '额外塔',
             ko: '남는 탑',
           },
@@ -1659,11 +1943,15 @@ const triggerSet: TriggerSet<Data> = {
         spread: Outputs.spread,
         trueIcePuddle: {
           en: '${mech1} + ${mech2} => ${mech3}',
+          de: '${mech1} + ${mech2} => ${mech3}',
+          fr: '${mech1} + ${mech2} => ${mech3}',
           cn: '${mech1} + ${mech2} => ${mech3}',
           ko: '${mech1} + ${mech2} => ${mech3}',
         },
         fakeIcePuddle: {
           en: '${mech1} + ${mech2} => ${mech3}',
+          de: '${mech1} + ${mech2} => ${mech3}',
+          fr: '${mech1} + ${mech2} => ${mech3}',
           cn: '${mech1} + ${mech2} => ${mech3}',
           ko: '${mech1} + ${mech2} => ${mech3}',
         },
@@ -1683,11 +1971,15 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         avoidTethers: {
           en: 'Avoid Tethered Players',
+          de: 'Vermeide verbundene Spieler',
+          fr: 'Évitez les joueurs liés',
           cn: '避开连线玩家',
           ko: '선 대상자 피하기',
         },
         spread: {
           en: 'Spread (avoid puddles)',
+          de: 'Verteilen (vermeide Flächen)',
+          fr: 'Dispersion (évitez les flaques)',
           cn: '分散(避开圈圈)',
           ko: '산개 (장판 피하기)',
         },
@@ -1794,11 +2086,15 @@ const triggerSet: TriggerSet<Data> = {
         },
         gravitas: {
           en: '${mech1} => ${mech2}',
+          de: '${mech1} => ${mech2}',
+          fr: '${mech1} => ${mech2}',
           cn: '${mech1} => ${mech2}',
           ko: '${mech1} => ${mech2}',
         },
         vitrophyre: {
           en: '${mech1} => ${mech2}',
+          de: '${mech1} => ${mech2}',
+          fr: '${mech1} => ${mech2}',
           cn: '${mech1} => ${mech2}',
           ko: '${mech1} => ${mech2}',
         },
@@ -1991,111 +2287,147 @@ const triggerSet: TriggerSet<Data> = {
         northwest: Outputs.northwest,
         upup: {
           en: 'Up Portents',
+          de: 'Hoch Zeichen',
+          fr: 'Rideaux haut',
           cn: '上箭头',
           ko: '위쪽 화살표',
         },
         downdown: {
           en: 'Down Portents',
+          de: 'Runter Zeichen',
+          fr: 'Rideaux bas',
           cn: '下箭头',
           ko: '아래쪽 화살표',
         },
         rightright: {
           en: 'Right Portents',
+          de: 'Rechts Zeichen',
+          fr: 'Rideaux droite',
           cn: '右箭头',
           ko: '오른쪽 화살표',
         },
         leftleft: {
           en: 'Left Portents',
+          de: 'Links Zeichen',
+          fr: 'Rideaux gauche',
           cn: '左箭头',
           ko: '왼쪽 화살표',
         },
         downleft: {
           en: 'Down => Left Portent',
+          de: 'Runter => Links Zeichen',
+          fr: 'Rideau bas => gauche',
           cn: '下 => 左箭头',
           ko: '아래 => 왼쪽 화살표',
         },
         downright: {
           en: 'Down => Right Portent',
+          de: 'Runter => Rechts Zeichen',
+          fr: 'Rideau bas => droite',
           cn: '下 => 右箭头',
           ko: '아래 => 오른쪽 화살표',
         },
         rightup: {
           en: 'Right => Up Portent',
+          de: 'Rechts => Hoch Zeichen',
+          fr: 'Rideau droite => haut',
           cn: '右 => 上箭头',
           ko: '오른쪽 => 위 화살표',
         },
         rightdown: {
           en: 'Right => Down Portent',
+          de: 'Rechts => Runter Zeichen',
+          fr: 'Rideau droite => bas',
           cn: '右 => 下箭头',
           ko: '오른쪽 => 아래 화살표',
         },
         leftup: {
           en: 'Left => Up Portent',
+          de: 'Links => Hoch Zeichen',
+          fr: 'Rideau gauche => haut',
           cn: '左 => 上箭头',
           ko: '왼쪽 => 위 화살표',
         },
         leftdown: {
           en: 'Left => Down Portent',
+          de: 'Links => Runter Zeichen',
+          fr: 'Rideau gauche => bas',
           cn: '左 => 下箭头',
           ko: '왼쪽 => 아래 화살표',
         },
         upright: {
           en: 'Up => Right Portent',
+          de: 'Hoch => Rechts Zeichen',
+          fr: 'Rideau haut => droite',
           cn: '上 => 右箭头',
           ko: '위 => 오른쪽 화살표',
         },
         upleft: {
           en: 'Up => Left Portent',
+          de: 'Hoch => Links Zeichen',
+          fr: 'Rideau haut => gauche',
           cn: '上 => 左箭头',
           ko: '위 => 왼쪽 화살표',
         },
         clockwise: {
           en: '${dir1} => ${dir2}',
+          de: '${dir1} => ${dir2}',
+          fr: '${dir1} => ${dir2}',
           cn: '${dir1} => ${dir2}',
           ko: '${dir1} => ${dir2}',
         },
         filipino: {
           en: '${dir1} => ${dir2}',
+          de: '${dir1} => ${dir2}',
+          fr: '${dir1} => ${dir2}',
           cn: '${dir1} => ${dir2}',
           ko: '${dir1} => ${dir2}',
         },
         southeastOut: { // upup for Filipino
           en: 'Southeast Out',
+          de: 'Südosten Außen',
           cn: '右下外',
           ko: '남동쪽 밖',
         },
         northwestOut: { // downdown for Filipino
           en: 'Northwest Out',
+          de: 'Nordwesten Außen',
           cn: '左上外',
           ko: '북서쪽 밖',
         },
         southwestOut: { // rightright for Filipino
           en: 'Southwest Out',
+          de: 'Südwesten Außen',
           cn: '左下外',
           ko: '남서쪽 밖',
         },
         northeastOut: { // leftleft for Filipino
           en: 'Northeast Out',
+          de: 'Nordosten Außen',
           cn: '右上外',
           ko: '북동쪽 밖',
         },
         southeastIn: { // downright for Filipino
           en: 'Southeast In',
+          de: 'Südosten Innen',
           cn: '右下内',
           ko: '남동쪽 안',
         },
         northeastIn: { // rightup for Filipino
           en: 'Northeast In',
+          de: 'Nordosten Innen',
           cn: '右上内',
           ko: '북동쪽 안',
         },
         southwestIn: { // leftdown for Filipino
           en: 'Southwest In',
+          de: 'Südwesten Innen',
           cn: '左下内',
           ko: '남서쪽 안',
         },
         northwestIn: { // upleft for Filipino
           en: 'Northwest In',
+          de: 'Nordwesten Innen',
           cn: '左上内',
           ko: '북서쪽 안',
         },
@@ -2186,11 +2518,15 @@ const triggerSet: TriggerSet<Data> = {
         },
         indulgent: {
           en: 'Confuse Tether on YOU',
+          de: 'Verwirrt Verbindung auf DIR',
+          fr: 'Lien de confusion sur VOUS',
           cn: '混乱连线点名',
           ko: '혼란 선 대상자',
         },
         idyllic: {
           en: 'Sleep Tether on YOU',
+          de: 'Schlaf Verbindung auf DIR',
+          fr: 'Lien de sommeil sur VOUS',
           cn: '睡眠连线点名',
           ko: '수면 선 대상자',
         },
@@ -2229,11 +2565,15 @@ const triggerSet: TriggerSet<Data> = {
         },
         indulgent: {
           en: 'Confuse Tether on YOU',
+          de: 'Verwirr-Verbindung auf DIR',
+          fr: 'Lien de confusion sur VOUS',
           cn: '混乱连线点名',
           ko: '혼란 선 대상자',
         },
         idyllic: {
           en: 'Sleep Tether on YOU',
+          de: 'Schlaf-Verbindung auf DIR',
+          fr: 'Lien de sommeil sur VOUS',
           cn: '睡眠连线点名',
           ko: '수면 선 대상자',
         },
@@ -2265,6 +2605,8 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         lookAtLater: {
           en: 'Look At Statue (later)',
+          de: 'Schau zur Statue (später)',
+          fr: 'Regardez la statue (après)',
           cn: '面对神像(稍后)',
           ko: '시선 바라보기 (나중에)',
         },
@@ -2281,6 +2623,8 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         lookAwayLater: {
           en: 'Look Away From Statue (later)',
+          de: 'Schau weg von der Statue (später)',
+          fr: 'Ne regardez pas la statue (après)',
           cn: '背对神像(稍后)',
           ko: '시선 피하기 (나중에)',
         },
@@ -2364,41 +2708,57 @@ const triggerSet: TriggerSet<Data> = {
         ...mysteryMagicLookOutputStrings,
         stackTrueThunderLook: {
           en: '${mech} + ${thunder} + ${look}',
+          de: '${mech} + ${thunder} + ${look}',
+          fr: '${mech} + ${thunder} + ${look}',
           cn: '${mech} + ${thunder} + ${look}',
           ko: '${mech} + ${thunder} + ${look}',
         },
         stackFakeThunderLook: {
           en: '${mech} + ${thunder} + ${look}',
+          de: '${mech} + ${thunder} + ${look}',
+          fr: '${mech} + ${thunder} + ${look}',
           cn: '${mech} + ${thunder} + ${look}',
           ko: '${mech} + ${thunder} + ${look}',
         },
         spreadTrueThunderLook: {
           en: '${mech} + ${thunder} + ${look}',
+          de: '${mech} + ${thunder} + ${look}',
+          fr: '${mech} + ${thunder} + ${look}',
           cn: '${mech} + ${thunder} + ${look}',
           ko: '${mech} + ${thunder} + ${look}',
         },
         spreadFakeThunderLook: {
           en: '${mech} + ${thunder} + ${look}',
+          de: '${mech} + ${thunder} + ${look}',
+          fr: '${mech} + ${thunder} + ${look}',
           cn: '${mech} + ${thunder} + ${look}',
           ko: '${mech} + ${thunder} + ${look}',
         },
         stackTrueThunder: {
           en: '${mech} + ${thunder}',
+          de: '${mech} + ${thunder}',
+          fr: '${mech} + ${thunder}',
           cn: '${mech} + ${thunder}',
           ko: '${mech} + ${thunder}',
         },
         stackFakeThunder: {
           en: '${mech} + ${thunder}',
+          de: '${mech} + ${thunder}',
+          fr: '${mech} + ${thunder}',
           cn: '${mech} + ${thunder}',
           ko: '${mech} + ${thunder}',
         },
         spreadTrueThunder: {
           en: '${mech} + ${thunder}',
+          de: '${mech} + ${thunder}',
+          fr: '${mech} + ${thunder}',
           cn: '${mech} + ${thunder}',
           ko: '${mech} + ${thunder}',
         },
         spreadFakeThunder: {
           en: '${mech} + ${thunder}',
+          de: '${mech} + ${thunder}',
+          fr: '${mech} + ${thunder}',
           cn: '${mech} + ${thunder}',
           ko: '${mech} + ${thunder}',
         },
@@ -2785,11 +3145,15 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         future: {
           en: 'Future',
+          de: 'Zukunft',
+          fr: 'Futur',
           cn: '未来',
           ko: '미래',
         },
         past: {
           en: 'Past',
+          de: 'Vergangenheit',
+          fr: 'Passé',
           cn: '过去',
           ko: '과거',
         },
@@ -3163,22 +3527,30 @@ const triggerSet: TriggerSet<Data> = {
         behind: Outputs.getBehind,
         cone: {
           en: 'Cone on YOU',
+          de: 'Kegel auf DIR',
+          fr: 'Cône sur VOUS',
           cn: '扇形点名',
           ko: '나에게 부채꼴',
         },
         spread: {
           en: 'Spread on YOU',
+          de: 'Verteilen auf DIR',
+          fr: 'Dispersion sur VOUS',
           cn: '分散点名',
           ko: '나에게 산개징',
         },
         stack: Outputs.stackOnYou,
         you: {
           en: 'YOU',
+          de: 'DIR',
+          fr: 'VOUS',
           cn: '你',
           ko: '나',
         },
         stacksOnPlayers: {
           en: 'Stacks on ${players}',
+          de: 'Sammeln auf ${players}',
+          fr: 'Packages sur ${players}',
           cn: '分摊点${players}',
           ko: '${players}에게 쉐어',
         },
@@ -3192,91 +3564,127 @@ const triggerSet: TriggerSet<Data> = {
         },
         leftTower: {
           en: 'Left Tower',
+          de: 'Linker Turm',
+          fr: 'Tour gauche',
           cn: '左塔',
           ko: '왼쪽 탑',
         },
         rightTower: {
           en: 'Right Tower',
+          de: 'Rechter Turm',
+          fr: 'Tour droite',
           cn: '右塔',
           ko: '오른쪽 탑',
         },
         leftStack: {
           en: 'Left Stack',
+          de: 'Links sammeln',
+          fr: 'Package gauche',
           cn: '左分摊',
           ko: '왼쪽 쉐어',
         },
         rightStack: {
           en: 'Right Stack',
+          de: 'Rechts sammeln',
+          fr: 'Package droite',
           cn: '右分摊',
           ko: '오른쪽 쉐어',
         },
         leftBaitOut: {
           en: 'Left Bait Out',
+          de: 'Links nach außen ködern',
+          fr: 'Attirez à gauche, extérieur',
           cn: '左侧向外引导',
           ko: '왼쪽 유도 바깥으로',
         },
         baitOrStack: {
           en: 'Bait/Stack',
+          de: 'Ködern/Sammeln',
+          fr: 'Attirez/Package',
           cn: '引导/分摊',
           ko: '유도/쉐어',
         },
         future: {
           en: 'Bait opposite Towers',
+          de: 'Gegenüber der Türme ködern',
+          fr: 'Attirez à l\'opposé des tours',
           cn: '向塔的反方向引导',
           ko: '탑 반대쪽으로 유도',
         },
         past: {
           en: 'Bait between Towers',
+          de: 'Zwischen den Türmen ködern',
+          fr: 'Attirez entre les tours',
           cn: '向塔之间引导',
           ko: '탑 사이로 유도',
         },
         baitThenMarker: {
           en: '${bait} => ${marker}',
+          de: '${bait} => ${marker}',
+          fr: '${bait} => ${marker}',
           cn: '${bait} => ${marker}',
           ko: '${bait} => ${marker}',
         },
         baitThenMech: {
           en: '${bait} => ${mech}',
+          de: '${bait} => ${mech}',
+          fr: '${bait} => ${mech}',
           cn: '${bait} => ${mech}',
           ko: '${bait} => ${mech}',
         },
         baitThenMarkerTower: {
           en: '${bait} => ${marker} ${tower}',
+          de: '${bait} => ${marker} ${tower}',
+          fr: '${bait} => ${marker} ${tower}',
           cn: '${bait} => ${marker} ${tower}',
           ko: '${bait} => ${marker} ${tower}',
         },
         baitThenTower: {
           en: '${bait} => ${tower}',
+          de: '${bait} => ${tower}',
+          fr: '${bait} => ${tower}',
           cn: '${bait} => ${tower}',
           ko: '${bait} => ${tower}',
         },
         baitThenStacks: {
           en: '${bait} => ${stacks}',
+          de: '${bait} => ${stacks}',
+          fr: '${bait} => ${stacks}',
           cn: '${bait} => ${stacks}',
           ko: '${bait} => ${stacks}',
         },
         lastFuture: {
           en: 'Bait => ${action}',
+          de: 'Ködern => ${action}',
+          fr: 'Attirez => ${action}',
           cn: '引导 => ${action}',
           ko: '유도 => ${action}',
         },
         lastPast: {
           en: 'Bait => ${action}',
+          de: 'Ködern => ${action}',
+          fr: 'Attirez => ${action}',
           cn: '引导 => ${action}',
           ko: '유도 => ${action}',
         },
         getHitRightSpreadBowtie: {
           en: 'Hit by Right Spread',
+          de: 'Rechte Verteilung abbekommen',
+          fr: 'Touché par la dispersion droite',
           cn: '吃右侧分散',
           ko: '오른쪽 산개 맞기',
         },
         leftBaitLeftBowtie: {
           en: 'Left Bait Left',
+          de: 'Links nach links ködern',
+          fr: 'Attirez à gauche, gauche',
           cn: '左侧向左引导',
           ko: '왼쪽 유도 왼쪽으로',
         },
         leftBaitOutBowtie: {
           en: 'Left Bait Out',
+          de: 'Links nach außen ködern',
+          fr: 'Attirez à gauche, extérieur',
           cn: '左侧向外引导',
           ko: '왼쪽 유도 바깥으로',
         },
@@ -4314,6 +4722,8 @@ const triggerSet: TriggerSet<Data> = {
         ...Directions.outputStrings16Dir,
         safeSpots: {
           en: '${dir1}/${dir2}/${dir3} Later',
+          de: '${dir1}/${dir2}/${dir3} später',
+          fr: '${dir1}/${dir2}/${dir3} après',
           cn: '稍后 ${dir1}/${dir2}/${dir3}',
           ko: '${dir1}/${dir2}/${dir3} 나중에',
         },
@@ -4375,36 +4785,50 @@ const triggerSet: TriggerSet<Data> = {
         ...Directions.outputStrings16Dir,
         safeSpots: {
           en: '${dir1}/${dir2}/${dir3}',
+          de: '${dir1}/${dir2}/${dir3}',
+          fr: '${dir1}/${dir2}/${dir3}',
           cn: '${dir1}/${dir2}/${dir3}',
           ko: '${dir1}/${dir2}/${dir3}',
         },
         wingsTrine: {
           en: '${wings} + ${trine}',
+          de: '${wings} + ${trine}',
+          fr: '${wings} + ${trine}',
           cn: '${wings} + ${trine}',
           ko: '${wings} + ${trine}',
         },
         dirWings: {
           en: '${dirs} + ${wings}',
+          de: '${dirs} + ${wings}',
+          fr: '${dirs} + ${wings}',
           cn: '${dirs} + ${wings}',
           ko: '${dirs} + ${wings}',
         },
         wingsParty: {
           en: 'Outer 2 Rings',
+          de: 'Äußere 2 Ringe',
+          fr: '2 anneaux extérieurs',
           cn: '外侧第2环',
           ko: '바깥쪽 2번째 원',
         },
         wingsTank: {
           en: 'Be Near/Far',
+          de: 'Nah/Fern',
+          fr: 'Restez proche/loin',
           cn: '靠近/远离',
           ko: '가까이/멀리 있기',
         },
         east: {
           en: 'Eastward Trine',
+          de: 'Trine nach Osten',
+          fr: 'Trine vers l\'Est',
           cn: '右侧异三角',
           ko: '동쪽 트라인',
         },
         west: {
           en: 'Westward Trine',
+          de: 'Trine nach Westen',
+          fr: 'Trine vers l\'Ouest',
           cn: '左侧异三角',
           ko: '서쪽 트라인',
         },
@@ -4446,11 +4870,15 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         epic: {
           en: 'Attack Chaos',
+          de: 'Greife Chaos an',
+          fr: 'Attaquez Chaos',
           cn: '攻击卡奥斯',
           ko: '카오스 공격',
         },
         fated: {
           en: 'Attack Exdeath',
+          de: 'Greife Exdeath an',
+          fr: 'Attaquez Exdeath',
           cn: '攻击艾克斯迪司',
           ko: '엑스데스 공격',
         },
@@ -4540,41 +4968,57 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         shortFire: {
           en: 'Short Fire',
+          de: 'Kurzes Feuer',
+          fr: 'Feu court',
           cn: '短火',
           ko: '짧은 불',
         },
         shortWater: {
           en: 'Short Water',
+          de: 'Kurzes Wasser',
+          fr: 'Eau courte',
           cn: '短水',
           ko: '짧은 물',
         },
         fire: {
           en: 'Fire',
+          de: 'Feuer',
+          fr: 'Feu',
           cn: '火',
           ko: '불',
         },
         water: {
           en: 'Water',
+          de: 'Wasser',
+          fr: 'Eau',
           cn: '水',
           ko: '물',
         },
         headwind: {
           en: 'Headwind on YOU',
+          de: 'Chaosböen auf DIR',
+          fr: 'Vent du chaos sur VOUS',
           cn: '混沌之风点名',
           ko: '혼돈의 바람 대상자',
         },
         tailwind: {
           en: 'Tailwind on YOU',
+          de: 'Chaossturm auf DIR',
+          fr: 'Vent contraire du chaos sur VOUS',
           cn: '混沌之逆风点名',
           ko: '혼돈의 역풍 대상자',
         },
         withElement: {
           en: '${short}: ${element} + ${wind}',
+          de: '${short}: ${element} + ${wind}',
+          fr: '${short} : ${element} + ${wind}',
           cn: '${short}: ${element} + ${wind}',
           ko: '${short}: ${element} + ${wind}',
         },
         withoutElement: {
           en: '${short}: ${wind}',
+          de: '${short}: ${wind}',
+          fr: '${short} : ${wind}',
           cn: '${short}: ${wind}',
           ko: '${short}: ${wind}',
         },
@@ -5177,21 +5621,29 @@ const triggerSet: TriggerSet<Data> = {
         ...Directions.outputStringsIntercardDir,
         fire: {
           en: 'Fire ${dir}',
+          de: 'Feuer ${dir}',
+          fr: 'Feu ${dir}',
           cn: '火 ${dir}',
           ko: '불 ${dir}',
         },
         water: {
           en: 'Water ${dir}',
+          de: 'Wasser ${dir}',
+          fr: 'Eau ${dir}',
           cn: '水 ${dir}',
           ko: '물 ${dir}',
         },
         wind: {
           en: 'Wind ${dir}',
+          de: 'Wind ${dir}',
+          fr: 'Vent ${dir}',
           cn: '风 ${dir}',
           ko: '바람 ${dir}',
         },
         crystals: {
           en: '${long} => ${wind} (later)',
+          de: '${long} => ${wind} (später)',
+          fr: '${long} => ${wind} (après)',
           cn: '${long} => ${wind} (稍后)',
           ko: '${long} => ${wind} (나중)',
         },
@@ -5242,11 +5694,15 @@ const triggerSet: TriggerSet<Data> = {
         ...Directions.outputStringsIntercardDir,
         wind: {
           en: 'Knockback to Wind ${dir} (later)',
+          de: 'Rückstoß zu Wind ${dir} (später)',
+          fr: 'Poussée vers Vent ${dir} (après)',
           cn: '向 ${dir} 风击退(稍后)',
           ko: '바람 ${dir}으로 넉백 (나중)',
         },
         knockbackToDir: {
           en: 'Knockback to ${dir} (later)',
+          de: 'Rückstoß nach ${dir} (später)',
+          fr: 'Poussée vers ${dir} (après)',
           cn: '向 ${dir} 击退(稍后)',
           ko: '${dir}으로 넉백 (나중)',
         },
@@ -5276,6 +5732,8 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         awayFromBoss: {
           en: 'Away from ${boss}',
+          de: 'Weg von ${boss}',
+          fr: 'Éloignez-vous de ${boss}',
           cn: '远离 ${boss}',
           ko: '${boss}에게서 멀리',
         },
@@ -5291,11 +5749,15 @@ const triggerSet: TriggerSet<Data> = {
         output.responseOutputStrings = {
           avoid: {
             en: '${boss}: ${cleaves}',
+            de: '${boss}: ${cleaves}',
+            fr: '${boss} : ${cleaves}',
             cn: '${boss}: ${cleaves}',
             ko: '${boss}: ${cleaves}',
           },
           tankCleaveNearThenSwap: {
             en: 'Near ${boss}: ${cleave} => ${swap}',
+            de: 'Nahe ${boss}: ${cleave} => ${swap}',
+            fr: 'Près de ${boss} : ${cleave} => ${swap}',
             cn: '靠近 ${boss}: ${cleave} => ${swap}}',
             ko: '${boss} 근처: ${cleave} => ${swap}',
           },
@@ -5341,11 +5803,15 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         beNearBoss: {
           en: 'Be Near ${boss} (swap)',
+          de: 'Nahe bei ${boss} (Tausch)',
+          fr: 'Restez proche de ${boss} (swap)',
           cn: '靠近 ${boss} (交换)',
           ko: '${boss} 근처로 (교대)',
         },
         awayFromBoss: {
           en: 'Away from ${boss} (swap)',
+          de: 'Weg von ${boss} (Tausch)',
+          fr: 'Éloignez-vous de ${boss} (swap)',
           cn: '远离 ${boss} (交换)',
           ko: '${boss}에게서 멀리 (교대)',
         },
@@ -5420,11 +5886,15 @@ const triggerSet: TriggerSet<Data> = {
         ...Directions.outputStrings8Dir,
         clockwise: {
           en: '<== ${card} Clockwise (Later)',
+          de: '<== ${card} im Uhrzeigersinn (später)',
+          fr: '<== ${card} sens horaire (après)',
           cn: '<== ${card} 顺时针 (稍后)',
           ko: '<== ${card} 시계 방향 (나중)',
         },
         counterclockwise: {
           en: '${card} Counterclockwise (Later) ==>',
+          de: '${card} gegen den Uhrzeigersinn (später) ==>',
+          fr: '${card} sens antihoraire (après) ==>',
           cn: '${card} 逆时针 (稍后) ==>',
           ko: '${card} 반시계 방향 (나중) ==>',
         },
@@ -5509,27 +5979,37 @@ const triggerSet: TriggerSet<Data> = {
         ...Directions.outputStringsIntercardDir,
         tail: {
           en: 'Face ${name}',
+          de: '${name} anschauen',
+          fr: 'Faites face à ${name}',
           cn: '面向 ${name}',
           ko: '${name} 바라보기',
         },
         head: Outputs.lookAwayFromTarget,
         knockbackFromExdeath: {
           en: 'Knockback from ${name}',
+          de: 'Rückstoß von ${name}',
+          fr: 'Poussée depuis ${name}',
           cn: '被${name}击退',
           ko: '${name}에서 넉백',
         },
         knockbackFromFacingExdeath: {
           en: 'Knockback from + ${facing}',
+          de: 'Rückstoß von + ${facing}',
+          fr: 'Poussée depuis + ${facing}',
           cn: '击退+${facing}',
           ko: '넉백 + ${facing}',
         },
         knockbackToDir: {
           en: '${knockback} to ${dir}',
+          de: '${knockback} nach ${dir}',
+          fr: '${knockback} vers ${dir}',
           cn: '${knockback} 到 ${dir}',
           ko: '${knockback}, ${dir}으로',
         },
         knockbackToCrystal: {
           en: '${knockback} to Crystal',
+          de: '${knockback} zum Kristall',
+          fr: '${knockback} vers le cristal',
           cn: '${knockback} 到水晶',
           ko: '${knockback}, 수정으로',
         },
@@ -5627,6 +6107,8 @@ const triggerSet: TriggerSet<Data> = {
         },
         text: {
           en: '${num}: ${dir}',
+          de: '${num}: ${dir}',
+          fr: '${num} : ${dir}',
           cn: '${num}: ${dir}',
           ko: '${num}: ${dir}',
         },
@@ -5727,6 +6209,8 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         you: {
           en: 'YOU',
+          de: 'DIR',
+          fr: 'VOUS',
           cn: '你',
           ko: '나',
         },
@@ -5741,6 +6225,8 @@ const triggerSet: TriggerSet<Data> = {
         },
         accretionHealer: {
           en: '${num}: Accretion on ${player1} => ${player2}',
+          de: '${num}: Chaossumpf auf ${player1} => ${player2}',
+          fr: '${num} : Bourbier du chaos sur ${player1} => ${player2}',
           cn: '${num}: 泥土点 ${player1} => ${player2}',
           ko: '${num}: 혼돈의 진흙 ${player1} => ${player2}',
         },
@@ -5857,6 +6343,8 @@ const triggerSet: TriggerSet<Data> = {
         ...Directions.outputStrings8Dir,
         text: {
           en: '${dir} Kefka',
+          de: '${dir} Kefka',
+          fr: '${dir} Kefka',
           cn: '${dir} 凯夫卡',
           ko: '${dir} 케프카',
         },
@@ -5911,6 +6399,8 @@ const triggerSet: TriggerSet<Data> = {
         },
         slapDirMechThenOut: {
           en: '${dir} => ${mech} + ${out}',
+          de: '${dir} => ${mech} + ${out}',
+          fr: '${dir} => ${mech} + ${out}',
           cn: '${dir} => ${mech} + ${out}',
           ko: '${dir} => ${mech} + ${out}',
         },
@@ -6233,6 +6723,8 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         getBehindTarget: {
           en: 'Get Behind ${target}',
+          de: 'Hinter ${target}',
+          fr: 'Placez-vous derrière ${target}',
           cn: '到${target}背后',
           ko: '${target} 뒤로',
         },
@@ -6885,11 +7377,15 @@ const triggerSet: TriggerSet<Data> = {
         },
         dirKefka: {
           en: '${dir} Kefka',
+          de: '${dir} Kefka',
+          fr: '${dir} Kefka',
           cn: '${dir} 凯夫卡',
           ko: '${dir} 케프카',
         },
         text: {
           en: '${heal} + ${dir}',
+          de: '${heal} + ${dir}',
+          fr: '${heal} + ${dir}',
           cn: '${heal} + ${dir}',
           ko: '${heal} + ${dir}',
         },
@@ -6984,6 +7480,8 @@ const triggerSet: TriggerSet<Data> = {
         ...Directions.outputStrings8Dir,
         text: {
           en: '${dir} Kefka: Bait Puddles x2',
+          de: '${dir} Kefka: Flächen x2 ködern',
+          fr: '${dir} Kefka : Attirez les flaques x2',
           cn: '${dir} 凯夫卡: 诱导放圈 x2',
           ko: '${dir} 케프카: 장판 유도 x2',
         },
@@ -7020,6 +7518,8 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         puddle: {
           en: 'Puddle',
+          de: 'Fläche',
+          fr: 'Flaque',
           cn: '放圈',
           ko: '장판',
         },
@@ -7035,6 +7535,8 @@ const triggerSet: TriggerSet<Data> = {
         },
         mechThenMech: {
           en: '${mech1} => ${mech2}',
+          de: '${mech1} => ${mech2}',
+          fr: '${mech1} => ${mech2}',
           cn: '${mech1} => ${mech2}',
           ko: '${mech1} => ${mech2}',
         },
@@ -7102,6 +7604,8 @@ const triggerSet: TriggerSet<Data> = {
         stack: Outputs.stackMarker,
         mechThenMech: {
           en: '${mech1} => ${mech2}',
+          de: '${mech1} => ${mech2}',
+          fr: '${mech1} => ${mech2}',
           cn: '${mech1} => ${mech2}',
           ko: '${mech1} => ${mech2}',
         },
@@ -7240,21 +7744,29 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         puddlesFirst: {
           en: 'Puddles First',
+          de: 'Flächen zuerst',
+          fr: 'Flaques d\'abord',
           cn: '圈1',
           ko: '첫 번째 장판',
         },
         puddlesSecond: {
           en: 'Puddles Second',
+          de: 'Flächen danach',
+          fr: 'Flaques ensuite',
           cn: '圈2',
           ko: '두 번째 장판',
         },
         donutsFirst: {
           en: 'Donuts First',
+          de: 'Donuts zuerst',
+          fr: 'Donuts d\'abord',
           cn: '环1',
           ko: '첫 번째 도넛',
         },
         donutsSecond: {
           en: 'Donuts Second',
+          de: 'Donuts danach',
+          fr: 'Donuts ensuite',
           cn: '环2',
           ko: '두 번째 도넛',
         },
@@ -7462,61 +7974,85 @@ const triggerSet: TriggerSet<Data> = {
         aoe: Outputs.aoe,
         aoeDebuff: {
           en: '${aoe} + ${debuff}',
+          de: '${aoe} + ${debuff}',
+          fr: '${aoe} + ${debuff}',
           cn: '${aoe} + ${debuff}',
           ko: '${aoe} + ${debuff}',
         },
         firstGazeAndBomb: {
           en: '${gaze} + ${bomb} on YOU First',
+          de: '${gaze} + ${bomb} zuerst auf DIR',
+          fr: '${gaze} + ${bomb} sur VOUS en premier',
           cn: '${gaze} + ${bomb} 点名1',
           ko: '첫 번째 ${gaze} + ${bomb} 대상자',
         },
         gaze: {
           en: 'Look Away',
+          de: 'Wegschauen',
+          fr: 'Détournez le regard',
           cn: '背对',
           ko: '시선 피하기',
         },
         fakeGaze: {
           en: 'Look At',
+          de: 'Hinschauen',
+          fr: 'Regardez',
           cn: '面向',
           ko: '바라보기',
         },
         spreadFirst: {
           en: '${mech} on YOU First',
+          de: '${mech} zuerst auf DIR',
+          fr: '${mech} sur VOUS en premier',
           cn: '${mech} 点名1',
           ko: '첫 번째 ${mech} 대상자',
         },
         stackFirst: {
           en: '${mech} on YOU First',
+          de: '${mech} zuerst auf DIR',
+          fr: '${mech} sur VOUS en premier',
           cn: '${mech} 点名1',
           ko: '첫 번째 ${mech} 대상자',
         },
         stackFirstNoDebuff: {
           en: 'No Debuff, ${mech} First',
+          de: 'Kein Debuff, ${mech} zuerst',
+          fr: 'Pas de debuff, ${mech} en premier',
           cn: '无BUFF, ${mech} 1',
           ko: '디버프 없음, 첫 번째 ${mech}',
         },
         bombFirst: {
           en: '${mech} on YOU First',
+          de: '${mech} zuerst auf DIR',
+          fr: '${mech} sur VOUS en premier',
           cn: '${mech} 点名1',
           ko: '첫 번째 ${mech} 대상자',
         },
         stackSecondNoDebuff: {
           en: 'No Debuff, ${mech} Second',
+          de: 'Kein Debuff, ${mech} danach',
+          fr: 'Pas de debuff, ${mech} en second',
           cn: '无BUFF, ${mech} 2',
           ko: '디버프 없음, 두 번째 ${mech}',
         },
         stackSecond: {
           en: '${mech} on YOU Second',
+          de: '${mech} danach auf DIR',
+          fr: '${mech} sur VOUS en second',
           cn: '${mech} 点名2',
           ko: '두 번째 ${mech} 대상자',
         },
         spreadSecond: {
           en: '${mech} on YOU Second',
+          de: '${mech} danach auf DIR',
+          fr: '${mech} sur VOUS en second',
           cn: '${mech} 点名2',
           ko: '두 번째 ${mech} 대상자',
         },
         bombSecond: {
           en: '${mech} on YOU Second',
+          de: '${mech} danach auf DIR',
+          fr: '${mech} sur VOUS en second',
           cn: '${mech} 点名2',
           ko: '두 번째 ${mech} 대상자',
         },
@@ -7524,11 +8060,15 @@ const triggerSet: TriggerSet<Data> = {
         spread: Outputs.spread,
         bomb: {
           en: 'Stillness',
+          de: 'Stillstehen',
+          fr: 'Immobilité',
           cn: '停停停',
           ko: '정지',
         },
         fakeBomb: {
           en: 'Motion',
+          de: 'Bewegen',
+          fr: 'Mouvement',
           cn: '动动动',
           ko: '움직이기',
         },
@@ -7640,61 +8180,85 @@ const triggerSet: TriggerSet<Data> = {
         aoe: Outputs.aoe,
         aoeDebuff: {
           en: '${aoe} + ${debuff}',
+          de: '${aoe} + ${debuff}',
+          fr: '${aoe} + ${debuff}',
           cn: '${aoe} + ${debuff}',
           ko: '${aoe} + ${debuff}',
         },
         secondGazeAndBomb: {
           en: '${gaze} + ${bomb} on YOU Second',
+          de: '${gaze} + ${bomb} danach auf DIR',
+          fr: '${gaze} + ${bomb} sur VOUS en second',
           cn: '${gaze} + ${bomb} 点名2',
           ko: '두 번째 ${gaze} + ${bomb} 대상자',
         },
         gaze: {
           en: 'Look Away',
+          de: 'Wegschauen',
+          fr: 'Détournez le regard',
           cn: '背对',
           ko: '시선 피하기',
         },
         fakeGaze: {
           en: 'Look At',
+          de: 'Hinschauen',
+          fr: 'Regardez',
           cn: '面向',
           ko: '바라보기',
         },
         spreadFirst: {
           en: '${mech} on YOU First',
+          de: '${mech} zuerst auf DIR',
+          fr: '${mech} sur VOUS en premier',
           cn: '${mech} 点名1',
           ko: '첫 번째 ${mech} 대상자',
         },
         stackFirst: {
           en: '${mech} on YOU First',
+          de: '${mech} zuerst auf DIR',
+          fr: '${mech} sur VOUS en premier',
           cn: '${mech} 点名1',
           ko: '첫 번째 ${mech} 대상자',
         },
         bombFirst: {
           en: '${mech} on YOU First',
+          de: '${mech} zuerst auf DIR',
+          fr: '${mech} sur VOUS en premier',
           cn: '${mech} 点名1',
           ko: '첫 번째 ${mech} 대상자',
         },
         stackFirstNoDebuff: {
           en: 'No Debuff, ${mech} First',
+          de: 'Kein Debuff, ${mech} zuerst',
+          fr: 'Pas de debuff, ${mech} en premier',
           cn: '无BUFF, ${mech} 点名1',
           ko: '디버프 없음, 첫 번째 ${mech}',
         },
         stackSecondNoDebuff: {
           en: 'No Debuff, ${mech} Second',
+          de: 'Kein Debuff, ${mech} danach',
+          fr: 'Pas de debuff, ${mech} en second',
           cn: '无BUFF, ${mech} 点名2',
           ko: '디버프 없음, 두 번째 ${mech}',
         },
         spreadSecond: {
           en: '${mech} on YOU Second',
+          de: '${mech} danach auf DIR',
+          fr: '${mech} sur VOUS en second',
           cn: '${mech} 点名2',
           ko: '두 번째 ${mech} 대상자',
         },
         stackSecond: {
           en: '${mech} on YOU Second',
+          de: '${mech} danach auf DIR',
+          fr: '${mech} sur VOUS en second',
           cn: '${mech} 点名2',
           ko: '두 번째 ${mech}',
         },
         bombSecond: {
           en: '${mech} on YOU Second',
+          de: '${mech} danach auf DIR',
+          fr: '${mech} sur VOUS en second',
           cn: '${mech} 点名2',
           ko: '두 번째 ${mech} 대상자',
         },
@@ -7702,11 +8266,15 @@ const triggerSet: TriggerSet<Data> = {
         spread: Outputs.spread,
         bomb: {
           en: 'Stillness',
+          de: 'Stillstehen',
+          fr: 'Immobilité',
           cn: '停停停',
           ko: '정지',
         },
         fakeBomb: {
           en: 'Motion',
+          de: 'Bewegen',
+          fr: 'Mouvement',
           cn: '动动动',
           ko: '움직이기',
         },
@@ -7741,26 +8309,36 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         death: {
           en: 'Death',
+          de: 'Tod',
+          fr: 'Outre-mort',
           cn: '超越死亡',
           ko: '죽음 초월',
         },
         field: {
           en: 'Field',
+          de: 'Feld',
+          fr: 'Champ allagois',
           cn: '亚拉戈领域',
           ko: '알라그 필드',
         },
         white: {
           en: 'Purple Debuff',
+          de: 'Violetter Debuff',
+          fr: 'Debuff violet',
           cn: '紫buff',
           ko: '보라색 디버프',
         },
         black: {
           en: 'Blue Debuff',
+          de: 'Blauer Debuff',
+          fr: 'Debuff bleu',
           cn: '蓝buff',
           ko: '파란색 디버프',
         },
         debuffsOnYou: {
           en: '${wound} + ${deathOrField} on YOU',
+          de: '${wound} + ${deathOrField} auf DIR',
+          fr: '${wound} + ${deathOrField} sur VOUS',
           cn: '${wound} + ${deathOrField} 点名',
           ko: '${wound} + ${deathOrField} 대상자',
         },
@@ -7851,21 +8429,29 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         death: {
           en: 'Stand in ${color} (${dir})',
+          de: 'In ${color} stehen (${dir})',
+          fr: 'Placez-vous dans ${color} (${dir})',
           cn: '站在 ${color} (${dir})',
           ko: '${color}에 서기 (${dir})',
         },
         field: {
           en: 'Stand in ${color} (${dir})',
+          de: 'In ${color} stehen (${dir})',
+          fr: 'Placez-vous dans ${color} (${dir})',
           cn: '站在 ${color} (${dir})',
           ko: '${color}에 서기 (${dir})',
         },
         white: {
           en: 'Purple',
+          de: 'Violett',
+          fr: 'Violet',
           cn: '紫',
           ko: '보라색',
         },
         black: {
           en: 'Blue',
+          de: 'Blau',
+          fr: 'Bleu',
           cn: '蓝',
           ko: '파란색',
         },
@@ -7873,31 +8459,43 @@ const triggerSet: TriggerSet<Data> = {
         right: Outputs.right,
         laserThenSpread: {
           en: '${mech1} => ${mech2}',
+          de: '${mech1} => ${mech2}',
+          fr: '${mech1} => ${mech2}',
           cn: '${mech1} => ${mech2}',
           ko: '${mech1} => ${mech2}',
         },
         laserThenStack: {
           en: '${mech1} => ${mech2}',
+          de: '${mech1} => ${mech2}',
+          fr: '${mech1} => ${mech2}',
           cn: '${mech1} => ${mech2}',
           ko: '${mech1} => ${mech2}',
         },
         laserThenBomb: {
           en: '${mech1} => ${mech2} + ${mech3}',
+          de: '${mech1} => ${mech2} + ${mech3}',
+          fr: '${mech1} => ${mech2} + ${mech3}',
           cn: '${mech1} => ${mech2} + ${mech3}',
           ko: '${mech1} => ${mech2} + ${mech3}',
         },
         laserThenForkBomb: {
           en: '${mech1} => ${mech2} + ${mech3}',
+          de: '${mech1} => ${mech2} + ${mech3}',
+          fr: '${mech1} => ${mech2} + ${mech3}',
           cn: '${mech1} => ${mech2} + ${mech3}',
           ko: '${mech1} => ${mech2} + ${mech3}',
         },
         laserThenCompressedBomb: {
           en: '${mech1} => ${mech2} + ${mech3}',
+          de: '${mech1} => ${mech2} + ${mech3}',
+          fr: '${mech1} => ${mech2} + ${mech3}',
           cn: '${mech1} => ${mech2} + ${mech3}',
           ko: '${mech1} => ${mech2} + ${mech3}',
         },
         laserThenNoDebuff: {
           en: '${mech1} => ${mech2}',
+          de: '${mech1} => ${mech2}',
+          fr: '${mech1} => ${mech2}',
           cn: '${mech1} => ${mech2}',
           ko: '${mech1} => ${mech2}',
         },
@@ -7906,11 +8504,15 @@ const triggerSet: TriggerSet<Data> = {
         spread: Outputs.spread,
         bomb: {
           en: 'Stillness',
+          de: 'Stillstehen',
+          fr: 'Immobilité',
           cn: '停停停',
           ko: '정지',
         },
         fakeBomb: {
           en: 'Motion',
+          de: 'Bewegen',
+          fr: 'Mouvement',
           cn: '动动动',
           ko: '움직이기',
         },
@@ -7966,21 +8568,29 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         you: {
           en: 'YOU',
+          de: 'DIR',
+          fr: 'VOUS',
           cn: '你，',
           ko: '나',
         },
         bombStack: {
           en: '${mech1} + ${mech2}',
+          de: '${mech1} + ${mech2}',
+          fr: '${mech1} + ${mech2}',
           cn: '${mech1} + ${mech2}',
           ko: '${mech1} + ${mech2}',
         },
         forkBomb: {
           en: '${mech1} + ${mech2}',
+          de: '${mech1} + ${mech2}',
+          fr: '${mech1} + ${mech2}',
           cn: '${mech1} + ${mech2}',
           ko: '${mech1} + ${mech2}',
         },
         compressedBomb: {
           en: '${mech1} + ${mech2}',
+          de: '${mech1} + ${mech2}',
+          fr: '${mech1} + ${mech2}',
           cn: '${mech1} + ${mech2}',
           ko: '${mech1} + ${mech2}',
         },
@@ -7989,11 +8599,15 @@ const triggerSet: TriggerSet<Data> = {
         spread: Outputs.spread,
         bomb: {
           en: 'Stillness',
+          de: 'Stillstehen',
+          fr: 'Immobilité',
           cn: '停停停',
           ko: '정지',
         },
         fakeBomb: {
           en: 'Motion',
+          de: 'Bewegen',
+          fr: 'Mouvement',
           cn: '动动动',
           ko: '움직이기',
         },
@@ -8076,26 +8690,36 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         you: {
           en: 'YOU',
+          de: 'DIR',
+          fr: 'VOUS',
           cn: '你，',
           ko: '나',
         },
         fakeGazeOnPlayers: {
           en: 'Face ${players} (later)',
+          de: '${players} anschauen (später)',
+          fr: 'Faites face à ${players} (après)',
           cn: '面向 ${players} (稍后)',
           ko: '${players} 바라보기 (나중)',
         },
         gazeOnPlayers: {
           en: 'Look Away from ${players} (later)',
+          de: 'Von ${players} wegschauen (später)',
+          fr: 'Détournez le regard de ${players} (après)',
           cn: '背对 ${players} (稍后)',
           ko: '${players}에게서 뒤돌기 (나중)',
         },
         fakeGazeOnYou: {
           en: 'Face ${players} (later)',
+          de: '${players} anschauen (später)',
+          fr: 'Faites face à ${players} (après)',
           cn: '面向 ${players} (稍后)',
           ko: '${players} 바라보기 (나중)',
         },
         gazeOnYou: {
           en: 'Look Away from ${players} (later)',
+          de: 'Von ${players} wegschauen (später)',
+          fr: 'Détournez le regard de ${players} (après)',
           cn: '背对 ${players} (稍后)',
           ko: '${players}에게서 뒤돌기 (나중)',
         },
@@ -8161,26 +8785,36 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         you: {
           en: 'YOU',
+          de: 'DIR',
+          fr: 'VOUS',
           cn: '你，',
           ko: '나',
         },
         fakeGazeOnPlayers: {
           en: 'Face ${players}',
+          de: '${players} anschauen',
+          fr: 'Faites face à ${players}',
           cn: '面向 ${players}',
           ko: '${players} 바라보기',
         },
         gazeOnPlayers: {
           en: 'Look Away from ${players}',
+          de: 'Von ${players} wegschauen',
+          fr: 'Détournez le regard de ${players}',
           cn: '背对 ${players}',
           ko: '${players}에게서 뒤돌기',
         },
         fakeGazeOnPlayersYou: {
           en: 'Face ${players}',
+          de: '${players} anschauen',
+          fr: 'Faites face à ${players}',
           cn: '面向 ${players}',
           ko: '${players} 바라보기',
         },
         gazeOnPlayersYou: {
           en: 'Look Away from ${players}',
+          de: 'Von ${players} wegschauen',
+          fr: 'Détournez le regard de ${players}',
           cn: '背对 ${players}',
           ko: '${players}에게서 뒤돌기',
         },
@@ -8216,10 +8850,118 @@ const triggerSet: TriggerSet<Data> = {
       },
     },
     {
-      id: 'DMU P4/P5 Ultima Upsurge',
+      id: 'DMU P4 Ultima Upsurge',
       type: 'StartsUsing',
       netRegex: { id: 'C24A', source: 'Kefka', capture: false },
-      response: Responses.bigAoe(),
+      condition: (data) => data.phase === 'p4',
+      durationSeconds: (data) => {
+        return (data.isEntropyTrue || data.isEntropyTrue === undefined)
+          ? 5
+          : 7; // Time until Donuts
+      },
+      infoText: (data, _matches, output) => {
+        const bigAoe = output.bigAoe!();
+        if (data.isEntropyTrue || data.isEntropyTrue === undefined)
+          return bigAoe; // Player needs to move within 2.6s, TTS would be too long
+        const is1stTrue = data.areFirstDebuffsTrue;
+        const is2ndTrue = data.areThirdDebuffsTrue;
+        const isFirstShort = data.isFirstDebuffShort;
+        if (is1stTrue === undefined || is2ndTrue === undefined || isFirstShort === undefined)
+          return bigAoe;
+        const isLongTrue = isFirstShort ? is2ndTrue : is1stTrue;
+
+        const hasFork = data.longForkedPlayers.includes(data.me);
+        const hasCompressed = data.longCompressedPlayers.includes(data.me);
+        const hasFirstBomb = data.firstLongBombPlayers.includes(data.me);
+        const hasSecondBomb = data.secondLongBombPlayers.includes(data.me);
+        const isBombTrue = hasFirstBomb ? is1stTrue : is2ndTrue;
+
+        const hasSpread = (hasFork && isLongTrue) || (hasCompressed && !isLongTrue);
+        const hasStack = (hasFork && !isLongTrue) || (hasCompressed && isLongTrue);
+        const hasBomb = hasFirstBomb || hasSecondBomb;
+
+        // Handle 2 Mechs
+        let mechs = output.noDebuff!(); // Has nothing
+        if (hasSpread && hasBomb)
+          mechs = output.forkBomb!({
+            mech1: output.spread!(),
+            mech2: isBombTrue ? output.bomb!() : output.fakeBomb!(),
+          });
+        else if (hasStack && hasBomb)
+          mechs = output.compressedBomb!({
+            mech1: output.stack!(),
+            mech2: isBombTrue ? output.bomb!() : output.fakeBomb!(),
+          });
+        else if (hasSpread)
+          mechs = output.spread!();
+        else if (hasStack)
+          mechs = output.stack!();
+        else if (hasBomb)
+          mechs = output.bombStack!({
+            mech1: isBombTrue ? output.bomb!() : output.fakeBomb!(),
+            mech2: output.stack!(),
+          });
+
+        return output.aoeThenMech!({
+          aoe: bigAoe,
+          mech: mechs,
+        });
+      },
+      outputStrings: {
+        bigAoe: Outputs.bigAoe,
+        you: {
+          en: 'YOU',
+          de: 'DIR',
+          fr: 'VOUS',
+          cn: '你',
+          ko: '나',
+        },
+        bombStack: {
+          en: '${mech1} + ${mech2}',
+          de: '${mech1} + ${mech2}',
+          fr: '${mech1} + ${mech2}',
+          cn: '${mech1} + ${mech2}',
+          ko: '${mech1} + ${mech2}',
+        },
+        forkBomb: {
+          en: '${mech1} + ${mech2}',
+          de: '${mech1} + ${mech2}',
+          fr: '${mech1} + ${mech2}',
+          cn: '${mech1} + ${mech2}',
+          ko: '${mech1} + ${mech2}',
+        },
+        compressedBomb: {
+          en: '${mech1} + ${mech2}',
+          de: '${mech1} + ${mech2}',
+          fr: '${mech1} + ${mech2}',
+          cn: '${mech1} + ${mech2}',
+          ko: '${mech1} + ${mech2}',
+        },
+        noDebuff: Outputs.stackMarker,
+        stack: Outputs.stackMarker,
+        spread: Outputs.spread,
+        bomb: {
+          en: 'Stillness',
+          de: 'Stillstehen',
+          fr: 'Immobilité',
+          cn: '停停停',
+          ko: '정지',
+        },
+        fakeBomb: {
+          en: 'Motion',
+          de: 'Bewegen',
+          fr: 'Mouvement',
+          cn: '动动动',
+          ko: '움직이기',
+        },
+        aoeThenMech: {
+          en: '${aoe} => ${mech}',
+          de: '${aoe} => ${mech}',
+          fr: '${aoe} => ${mech}',
+          cn: '${aoe} => ${mech}',
+          ko: '${aoe} => ${mech}',
+        },
+      },
     },
     {
       id: 'DMU P4 Stray Flames and Long Debuffs',
@@ -8247,21 +8989,29 @@ const triggerSet: TriggerSet<Data> = {
         output.responseOutputStrings = {
           you: {
             en: 'YOU',
+            de: 'DIR',
+            fr: 'VOUS',
             cn: '你，',
             ko: '나',
           },
           bombStack: {
             en: '${mech1} + ${mech2}',
+            de: '${mech1} + ${mech2}',
+            fr: '${mech1} + ${mech2}',
             cn: '${mech1} + ${mech2}',
             ko: '${mech1} + ${mech2}',
           },
           forkBomb: {
             en: '${mech1} + ${mech2}',
+            de: '${mech1} + ${mech2}',
+            fr: '${mech1} + ${mech2}',
             cn: '${mech1} + ${mech2}',
             ko: '${mech1} + ${mech2}',
           },
           compressedBomb: {
             en: '${mech1} + ${mech2}',
+            de: '${mech1} + ${mech2}',
+            fr: '${mech1} + ${mech2}',
             cn: '${mech1} + ${mech2}',
             ko: '${mech1} + ${mech2}',
           },
@@ -8270,11 +9020,15 @@ const triggerSet: TriggerSet<Data> = {
           spread: Outputs.spread,
           bomb: {
             en: 'Stillness',
+            de: 'Stillstehen',
+            fr: 'Immobilité',
             cn: '停停停',
             ko: '정지',
           },
           fakeBomb: {
             en: 'Motion',
+            de: 'Bewegen',
+            fr: 'Mouvement',
             cn: '动动动',
             ko: '움직이기',
           },
@@ -8377,26 +9131,36 @@ const triggerSet: TriggerSet<Data> = {
       outputStrings: {
         you: {
           en: 'YOU',
+          de: 'DIR',
+          fr: 'VOUS',
           cn: '你，',
           ko: '나',
         },
         fakeGazeOnPlayers: {
           en: 'Face ${players}',
+          de: '${players} anschauen',
+          fr: 'Faites face à ${players}',
           cn: '面向 ${players}',
           ko: '${players} 바라보기',
         },
         gazeOnPlayers: {
           en: 'Look Away from ${players}',
+          de: 'Von ${players} wegschauen',
+          fr: 'Détournez le regard de ${players}',
           cn: '背对 ${players}',
           ko: '${players}에게서 뒤돌기',
         },
         fakeGazeOnPlayersYou: {
           en: 'Face ${players}',
+          de: '${players} anschauen',
+          fr: 'Faites face à ${players}',
           cn: '面向 ${players}',
           ko: '${players} 바라보기',
         },
         gazeOnPlayersYou: {
           en: 'Look Away from ${players}',
+          de: 'Von ${players} wegschauen',
+          fr: 'Détournez le regard de ${players}',
           cn: '背对 ${players}',
           ko: '${players}에게서 뒤돌기',
         },
@@ -8478,11 +9242,15 @@ const triggerSet: TriggerSet<Data> = {
         ...mysteryMagicIceThunderOutputStrings,
         inDonut: {
           en: 'In Donut',
+          de: 'In den Donut',
+          fr: 'Dans le donut',
           cn: '月环内',
           ko: '도넛 안으로',
         },
         tellsDonut: {
           en: '${tells} + ${donut}',
+          de: '${tells} + ${donut}',
+          fr: '${tells} + ${donut}',
           cn: '${tells} + ${donut}',
           ko: '${tells} + ${donut}',
         },
@@ -8499,6 +9267,13 @@ const triggerSet: TriggerSet<Data> = {
       suppressSeconds: 99999,
       response: Responses.moveAway('alert'),
     },
+    {
+      id: 'DMU P5 Ultima Upsurge',
+      type: 'StartsUsing',
+      netRegex: { id: 'C24A', source: 'Kefka', capture: false },
+      condition: (data) => data.phase === 'p5',
+      response: Responses.bigAoe(),
+    },
   ],
   timelineReplace: [
     {
@@ -8507,6 +9282,8 @@ const triggerSet: TriggerSet<Data> = {
         'Future\'s End/Past\'s End': 'Future/Past\'s End',
         'Spelldriver/Spellscatter/Spellwave': 'Spelldriver/scatter/wave',
         'Longitudinal Implosion/Latitudinal Implosion': 'Long/Lat Implosion',
+        'Fire III/Blizzard III/Thunder III': 'Fire/Blizzard/Thunder III',
+        'Forsaken Ground/Forsaken Bonds': 'Forsaken Ground/Bonds',
       },
     },
     {
@@ -8625,7 +9402,6 @@ const triggerSet: TriggerSet<Data> = {
     },
     {
       'locale': 'fr',
-      'missingTranslations': true,
       'replaceSync': {
         'Black Hole': 'trou noir',
         'Chaos': 'Chaos',
@@ -8635,6 +9411,29 @@ const triggerSet: TriggerSet<Data> = {
         'Neo Exdeath': 'Néo-Exdeath',
       },
       'replaceText': {
+        '--targetable\\?--': '--Ciblable ?--',
+        '--untargetable\\?--': '--Non ciblable ?--',
+        'Down for the Count': 'Au tapis',
+        '--both targetable--': '--Les deux sont ciblables--',
+        '--single target--': '--Cible unique--',
+        '--jump baited--': '--Saut attiré--',
+        '--numbers--': '--Numéros--',
+        '--accretion\\?--': '--Bourbier du chaos ?--',
+        'Accretion Earthquake (\\d)\\?': 'Séisme Bourbier du chaos $1 ?',
+        '--(\\d) tethers?--': '--$1 lien(s)--',
+        '--Chaos untargetable\\?--': '--Chaos non ciblable ?--',
+        '--Exdeath untargetable\\?--': '--Exdeath non ciblable ?--',
+        '--first debuffs--': '--Premiers debuffs--',
+        '--second debuffs--': '--Seconds debuffs--',
+        '--third debuffs--': '--Troisièmes debuffs--',
+        '--short debuffs--': '--Debuffs courts--',
+        '--long debuffs--': '--Debuffs longs--',
+        '--twisters/donuts\\?--': '--Tornades/donuts ?--',
+        '--middle\\?--': '--Milieu ?--',
+        '--Flood Tell (\\d)--': '--Indice Déluge $1--',
+        'Flood \\(castbar\\)': 'Déluge (barre d\'incantation)',
+        'Flood (\\d)': 'Déluge $1',
+        '--(\\d)(st|nd|rd) tower--': '--Tour $1--',
         'Aero III Assault': 'Méga Vent véhément',
         'Aetherlink': 'Lien éthéré',
         'All Things Ending': 'Fin de toutes choses',
@@ -8867,13 +9666,27 @@ const triggerSet: TriggerSet<Data> = {
         '\\(Chaos': '(卡奥斯',
         '\\(Exdeath': '(艾克斯迪司',
         '\\(Pop Window\\)': '(引爆)',
+        '--1st tower--': '--第一轮塔--',
+        '--2nd tower--': '--第二轮塔--',
+        '--3rd tower--': '--第三轮塔--',
         '--accretion\\?--': '--混沌之泥土?--',
         '--both targetable--': '--都可选中--',
         '--Chaos untargetable\\?--': '--卡奥斯不可选中?--',
         '--Exdeath untargetable\\?--': '--艾克斯迪司不可选中?--',
+        '--first debuffs--': '--第一轮 Debuff--',
+        '--Flood Tell ': '--洪水预兆',
+        '--jump baited--': '--诱导跳跃--',
+        '--long debuffs--': '--长 Debuff--',
         '--middle\\?--': '--中间?--',
         '--numbers--': '--麻将--',
+        '--second debuffs--': '--第二轮 Debuff--',
+        '--short debuffs--': '--短 Debuff--',
         '--single target--': '--单目标--',
+        'tether--': '线--',
+        'tethers--': '线--',
+        '--targetable\\?--': '--可选中?--',
+        '--third debuffs--': '--第三轮 Debuff--',
+        '--twisters/donuts\\?--': '--旋风/月环?--',
         '--untargetable\\?--': '--不可选中?--',
         'Accretion Earthquake': '混沌之泥土 地震',
         'Aero III Assault': '疼飕飕暴风',
@@ -8884,7 +9697,6 @@ const triggerSet: TriggerSet<Data> = {
         'Black Antilight': '死者暗黑光',
         'Black Hole': '黑洞',
         'Black Spark': '暗黑火花',
-        'Blackblood': '흑혈',
         'Blizzard III(?! Blowout)': '冰封',
         'Blizzard III Blowout': '扩大大冰封',
         'Bowels of Agony': '深层痛楚',
@@ -8911,7 +9723,7 @@ const triggerSet: TriggerSet<Data> = {
         'Flagrant Fire III': '呼啦啦爆炎',
         '(?<! )Flare(?! )': '核爆',
         'Flare Diffusion': '核爆扩散',
-        '(?<! )Flood(?! )': '洪水',
+        '(?<! )Flood(?! of| tell)': '洪水',
         'Flood of Naught': '无之泛滥',
         'Forsaken(?! [BGN])': '遗弃末世',
         'Forsaken Bonds': '遗弃末狱',
@@ -9012,7 +9824,6 @@ const triggerSet: TriggerSet<Data> = {
         'Black Antilight': '죽은 자의 암흑광',
         'Black Hole': '블랙홀',
         'Black Spark': '검은 불꽃',
-        'Blackblood': '흑혈',
         'Blizzard III(?! Blowout)': '블리자가',
         'Blizzard III Blowout': '널리널리 블리자가',
         'Bowels of Agony': '고통의 심핵',
