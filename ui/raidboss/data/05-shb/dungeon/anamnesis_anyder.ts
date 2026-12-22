@@ -292,7 +292,7 @@ const triggerSet: TriggerSet<Data> = {
         'Katharsis': '淨化廣場',
         'Kyklops': '克琉普斯',
         'Noesis': '概念之間',
-        'Rukshs Dheem': '魯克嘶·蒂母',
+        'Rukshs Dheem': '魯克嘶・蒂母',
         'Sinister Bubble': '怪異泡沫',
         'Unknown': '不明物體',
       },

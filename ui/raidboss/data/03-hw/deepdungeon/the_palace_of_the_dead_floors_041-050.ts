@@ -116,7 +116,7 @@ const triggerSet: TriggerSet<Data> = {
     {
       'locale': 'tc',
       'replaceSync': {
-        'Edda Blackbosom': '漆黑的艾坦',
+        'Edda Blackbosom': '漆黑的艾妲',
         'Nightmare Bhoot': '惡夢浮靈',
         'Nightmare Manticore': '惡夢蠍尾獅',
         'Nightmare Persona': '惡夢假面',

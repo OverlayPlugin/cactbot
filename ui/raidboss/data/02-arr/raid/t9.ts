@@ -684,7 +684,7 @@ const triggerSet: TriggerSet<Data> = {
         'Firehorn': '火角',
         'Iceclaw': '冰爪',
         'Nael Geminus': '奈爾雙生子',
-        'Nael deus Darnus': '奈爾·神·達納斯',
+        'Nael deus Darnus': '奈爾・神・達納斯',
         'Ragnarok': '諸神黃昏',
         'The Ghost Of Meracydia': '美拉西迪亞幽龍',
         'Thunderwing': '雷翼',
