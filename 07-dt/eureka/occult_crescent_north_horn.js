@@ -171,6 +171,9 @@ Options.Triggers.push({
       'locale': 'en',
       'replaceText': {
         'Storm\'s Breath/Poison Breath': 'Storm\'s/Poison Breath',
+        'Fire IV/Blizzard IV/Thunder IV': 'Element',
+        'Blizzard IV/Thunder IV/Fire IV': 'Element',
+        'Thunder IV/Fire IV/Blizzard IV': 'Element',
       },
     },
     {
