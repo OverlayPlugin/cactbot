@@ -2470,6 +2470,7 @@ hideall "--sync--"
 18207.8 "Tiny Meteor 1" #Ability { id: "BCC1", source: "Tiny Mage" }
 18209.8 "Tiny Meteor 2" #Ability { id: "BCC1", source: "Tiny Mage" }
 18211.8 "Tiny Meteor 3" #Ability { id: "BCC1", source: "Tiny Mage" }
+18213.8 "Tiny Meteor 4" #Ability { id: "BCC1", source: "Tiny Mage" }
 18214.8 "Tiny Warp" #Ability { id: "BCCB", source: "Tiny Mage" }
 18215.8 "Tiny Meteor 5" #Ability { id: "BCC1", source: "Tiny Mage" }
 18217.8 "Tiny Meteor 6" #Ability { id: "BCC1", source: "Tiny Mage" }
