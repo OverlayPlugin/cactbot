@@ -1844,7 +1844,7 @@ hideall "--sync--"
 
 # Ancient Thunder III last with Ancient Fire III or Ancient Blizzard III first
 35509.4 label "oc-necrophobia-severed4-thunder2"
-35514.9 "Severed Thunder III" Ability { id: "B69B", source: "Necrophobia" }
+35514.9 "Severed Thunder III" Ability { id: "B96B", source: "Necrophobia" }
 35514.9 "Ancient Thunder III" #Ability { id: "B96F", source: "Severing Head" }
 
 35519.0 label "oc-necrophobia-severed4-end"
