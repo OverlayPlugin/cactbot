@@ -1901,7 +1901,7 @@ hideall "--sync--"
 13204.1 "Devour" #Ability { id: "B877", source: "Pelekys" }
 
 # Noxious Nectar Sides => Front/Back
-13257.3 label "oc-many-mouths-noxious-frontback"
+13257.3 label "oc-many-mouths-noxious-sides"
 13259.0 "Venom" Ability { id: "B870", source: "Pelekys" }
 13261.4 "Venom (expanding)" duration 7.6 #Ability { id: "B871", source: "Pelekys" }
 13264.0 "Noxious Nectar (Front/Back)" Ability { id: "C2DD", source: "Pelekys" }
@@ -1922,7 +1922,7 @@ hideall "--sync--"
 13323.5 "Poison Heart 4" #Ability { id: "B87E", source: "Pelekys" }
 
 # Noxious Nectar Front/Back => Sides
-13357.3 label "oc-many-mouths-noxious-sides"
+13357.3 label "oc-many-mouths-noxious-frontback"
 13359.0 "Venom" Ability { id: "B870", source: "Pelekys" }
 13361.4 "Venom (expanding)" duration 7.6 #Ability { id: "B871", source: "Pelekys" }
 13364.0 "Noxious Nectar (Sides)" Ability { id: "B86F", source: "Pelekys" }
