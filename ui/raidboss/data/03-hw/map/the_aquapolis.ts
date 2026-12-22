@@ -67,6 +67,16 @@ const triggerSet: TriggerSet<Data> = {
       response: Responses.tankBuster(),
     },
   ],
+  timelineReplace: [
+    {
+      'locale': 'tc',
+      'replaceSync': {
+        'Arges': '阿爾戈斯',
+        'Polis Hornet': '水城黃蜂',
+        'Polis Pot': '水城石罐',
+      },
+    },
+  ],
 };
 
 export default triggerSet;

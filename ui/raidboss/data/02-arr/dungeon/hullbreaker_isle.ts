@@ -61,7 +61,7 @@ const triggerSet: TriggerSet<Data> = {
     {
       'locale': 'tc',
       'replaceSync': {
-        'Sasquatch': '雪怪',
+        'Sasquatch': '大腳巨猿',
       },
     },
     {
