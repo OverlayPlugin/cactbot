@@ -1216,7 +1216,7 @@ hideall "--sync--"
 ### Storm Generators (Extreme)
 # TODO: Network log, addedcombatants for slimes, verify param1
 # -ii 9E5E C255 C256
-# -p BED0:31041.5
+# -p BED0:32041.5
 # -it "Storm Generator" "Tower Slime"
 # IGNORED ABILITIES
 # 9E5E --sync--: Auto-attack from Tower Slime
@@ -1236,67 +1236,67 @@ hideall "--sync--"
 # C650 Rupture: 10s enrage cast by big red Tower Slime (bottom slimes), ~29.9s from spawn
 # C651 Rupture: 10s enrage cast by small red Tower Slime (bottom slimes), ~28.6s from spawn
 # The Agniology Room will be sealed off
-31000.0 "--sync--" SystemLogMessage { id: "7DC", param1: "1577" } window 100000,0
-31005.3 "--sync--" StartsUsing { id: "BECF", source: "Storm Generator" } window 10,10
-31010.3 "Thunderclap Concerto?" #Ability { id: "BECF", source: "Storm Generator" }
+32000.0 "--sync--" SystemLogMessage { id: "7DC", param1: "1577" } window 100000,0
+32005.3 "--sync--" StartsUsing { id: "BECF", source: "Storm Generator" } window 10,10
+32010.3 "Thunderclap Concerto?" #Ability { id: "BECF", source: "Storm Generator" }
 
-31041.5 "Disillusioning Swing (Bottom)" Ability { id: "BED0", source: "Scale-smasher" }
-31047.3 "--sync--" StartsUsing { id: "BECF", source: "Storm Generator" }
-31052.3 "Thunderclap Concerto?" Ability { id: "BECF", source: "Storm Generator" }
-31055.7 "--sync--" StartsUsing { id: "BED2", source: "Tower Slime" }
-31065.7 "The First Song (Top)?" Ability { id: "BED2", source: "Tower Slime" }
-31079.8 "--sync--" StartsUsing { id: "C650", source: "Tower Slime" }
-31085.1 "The Last Song (Top)?" #Ability { id: "BED3", source: "Tower Slime" }
-31088.5 "Rupture (Small + Bottom)?" #Ability { id: "C651", source: "Tower Slime" }
-31089.5 "--sync--" StartsUsing { id: "BECF", source: "Storm Generator" }
-31089.8 "Rupture (Big + Bottom)?" #Ability { id: "C650", source: "Tower Slime" }
-31094.5 "Thunderclap Concerto?" Ability { id: "BECF", source: "Storm Generator" }
+32041.5 "Disillusioning Swing (Bottom)" Ability { id: "BED0", source: "Scale-smasher" }
+32047.3 "--sync--" StartsUsing { id: "BECF", source: "Storm Generator" }
+32052.3 "Thunderclap Concerto?" Ability { id: "BECF", source: "Storm Generator" }
+32055.7 "--sync--" StartsUsing { id: "BED2", source: "Tower Slime" }
+32065.7 "The First Song (Top)?" Ability { id: "BED2", source: "Tower Slime" }
+32079.8 "--sync--" StartsUsing { id: "C650", source: "Tower Slime" }
+32085.1 "The Last Song (Top)?" #Ability { id: "BED3", source: "Tower Slime" }
+32088.5 "Rupture (Small + Bottom)?" #Ability { id: "C651", source: "Tower Slime" }
+32089.5 "--sync--" StartsUsing { id: "BECF", source: "Storm Generator" }
+32089.8 "Rupture (Big + Bottom)?" #Ability { id: "C650", source: "Tower Slime" }
+32094.5 "Thunderclap Concerto?" Ability { id: "BECF", source: "Storm Generator" }
 
-31106.4 "Disillusioning Swing (Bottom)" Ability { id: "BED0", source: "Scale-smasher" }
-31114.7 "--sync--" StartsUsing { id: "BED2", source: "Tower Slime" }
-31123.1 "--sync--" StartsUsing { id: "BECF", source: "Storm Generator" }
-31124.7 "The First Song (Top)?" Ability { id: "BED2", source: "Tower Slime" }
-31128.1 "Thunderclap Concerto?" Ability { id: "BECF", source: "Storm Generator" }
-31143.2 "The Last Song (Top)?" #Ability { id: "BED3", source: "Tower Slime" }
-31146.5 "--sync--" StartsUsing { id: "C651", source: "Tower Slime" }
-31147.8 "--sync--" StartsUsing { id: "C650", source: "Tower Slime" }
-31155.3 "--sync--" StartsUsing { id: "BECF", source: "Storm Generator" }
-31156.5 "Rupture (Small + Bottom)?" #Ability { id: "C651", source: "Tower Slime" }
-31157.8 "Rupture (Big + Bottom)?" #Ability { id: "C650", source: "Tower Slime" }
-31160.3 "Thunderclap Concerto?" Ability { id: "BECF", source: "Storm Generator" }
+32106.4 "Disillusioning Swing (Bottom)" Ability { id: "BED0", source: "Scale-smasher" }
+32114.7 "--sync--" StartsUsing { id: "BED2", source: "Tower Slime" }
+32123.1 "--sync--" StartsUsing { id: "BECF", source: "Storm Generator" }
+32124.7 "The First Song (Top)?" Ability { id: "BED2", source: "Tower Slime" }
+32128.1 "Thunderclap Concerto?" Ability { id: "BECF", source: "Storm Generator" }
+32143.2 "The Last Song (Top)?" #Ability { id: "BED3", source: "Tower Slime" }
+32146.5 "--sync--" StartsUsing { id: "C651", source: "Tower Slime" }
+32147.8 "--sync--" StartsUsing { id: "C650", source: "Tower Slime" }
+32155.3 "--sync--" StartsUsing { id: "BECF", source: "Storm Generator" }
+32156.5 "Rupture (Small + Bottom)?" #Ability { id: "C651", source: "Tower Slime" }
+32157.8 "Rupture (Big + Bottom)?" #Ability { id: "C650", source: "Tower Slime" }
+32160.3 "Thunderclap Concerto?" Ability { id: "BECF", source: "Storm Generator" }
 
 # Loop Begins?
-31172.5 label "oc-storm-generator-loop"
-31172.5 "Disillusioning Swing (Bottom)" Ability { id: "BED0", source: "Scale-smasher" }
-31180.4 "--sync--" StartsUsing { id: "BED2", source: "Tower Slime" }
-31189.3 "--sync--" StartsUsing { id: "BECF", source: "Storm Generator" }
-31190.4 "The First Song?" Ability { id: "BED2", source: "Tower Slime" }
-31194.3 "Thunderclap Concerto?" Ability { id: "BECF", source: "Storm Generator" }
-31211.6 "The Last Song (Top)?" #Ability { id: "BED3", source: "Tower Slime" }
-31219.0 "--sync--" StartsUsing { id: "C651", source: "Tower Slime" }
-31220.3 "--sync--" StartsUsing { id: "C650", source: "Tower Slime" }
+32172.5 label "oc-storm-generator-loop"
+32172.5 "Disillusioning Swing (Bottom)" Ability { id: "BED0", source: "Scale-smasher" }
+32180.4 "--sync--" StartsUsing { id: "BED2", source: "Tower Slime" }
+32189.3 "--sync--" StartsUsing { id: "BECF", source: "Storm Generator" }
+32190.4 "The First Song?" Ability { id: "BED2", source: "Tower Slime" }
+32194.3 "Thunderclap Concerto?" Ability { id: "BECF", source: "Storm Generator" }
+32211.6 "The Last Song (Top)?" #Ability { id: "BED3", source: "Tower Slime" }
+32219.0 "--sync--" StartsUsing { id: "C651", source: "Tower Slime" }
+32220.3 "--sync--" StartsUsing { id: "C650", source: "Tower Slime" }
 
 # NOTE: The fight continues on, the Thunderclap Concerto here is assumed
-31221.4 "--sync--" StartsUsing { id: "BECF", source: "Storm Generator" } # NOTE: This is estimated
-31226.4 "Thunderclap Concerto?" #Ability { id: "BECF", source: "Storm Generator" } # NOTE: This is estimated
-31229.0 "Rupture (Small + Bottom)?" #Ability { id: "C651", source: "Tower Slime" }
-31230.3 "Rupture (Big + Bottom)?" #Ability { id: "C650", source: "Tower Slime" }
+32221.4 "--sync--" StartsUsing { id: "BECF", source: "Storm Generator" } # NOTE: This is estimated
+32226.4 "Thunderclap Concerto?" #Ability { id: "BECF", source: "Storm Generator" } # NOTE: This is estimated
+32229.0 "Rupture (Small + Bottom)?" #Ability { id: "C651", source: "Tower Slime" }
+32230.3 "Rupture (Big + Bottom)?" #Ability { id: "C650", source: "Tower Slime" }
 
 # Loop
-31238.5 "--sync--" Ability { id: "BED0", source: "Scale-smasher" } forcejump "oc-storm-generator-loop"
+32238.5 "--sync--" Ability { id: "BED0", source: "Scale-smasher" } forcejump "oc-storm-generator-loop"
 
 # Enrage Sequence
 # NOTE: Once the first Storm Generator is killed, the remaining Storm Generators start this cast
-31500.0 "--sync--" StartsUsing { id: "C42A", source: "Storm Generator" } window 500,500
-31520.0 "Calamitous Thunderclap" Ability { id: "C42A", source: "Storm Generator" }
+32500.0 "--sync--" StartsUsing { id: "C42A", source: "Storm Generator" } window 500,500
+32520.0 "Calamitous Thunderclap" Ability { id: "C42A", source: "Storm Generator" }
 
 # Enrage Loop
 # NOTE: Tower Slimes and Scale-smasher mechanics continue on loop as well, but due to timing of enrage start tracking is lost
 # We would need to support independent, simultaneous loops
-31521.7 "Calamitous Thunderclap (Enrage)" Ability { id: "C4F3", source: "Storm Generator" }
-31521.7 label "oc-storm-generator-enrage-loop"
-31523.3 "Calamitous Thunderclap (Enrage)" Ability { id: "C4F3", source: "Storm Generator" } jump "oc-storm-generator-enrage-loop"
-31525.0 "Calamitous Thunderclap (Enrage)" Ability { id: "C4F3", source: "Storm Generator" }
+32521.7 "Calamitous Thunderclap (Enrage)" Ability { id: "C4F3", source: "Storm Generator" }
+32521.7 label "oc-storm-generator-enrage-loop"
+32523.3 "Calamitous Thunderclap (Enrage)" Ability { id: "C4F3", source: "Storm Generator" } jump "oc-storm-generator-enrage-loop"
+32525.0 "Calamitous Thunderclap (Enrage)" Ability { id: "C4F3", source: "Storm Generator" }
 
 ### Necrophobia (Normal)
 # NOTE: There will be debuffs on the boss and tethers to the Severing Heads for several of the mechanics
