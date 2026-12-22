@@ -2486,8 +2486,8 @@ hideall "--sync--"
 18284.8 "Tiny Fire III" Ability { id: "BCBE", source: "Tiny Mage" }
 18286.4 "Recharge" Ability { id: "BCB5", source: "Tiny Apprentice" }
 18286.8 "Tiny Blizzard III" Ability { id: "BCBF", source: "Tiny Mage" }
-18289.8 "Tiny Flare" Ability { id: "BFB7", source: "Tiny Mage" }
-18295.7 "--sync--" StartsUsing { id: "BCC9", source: "Tiny Mage" } forcejump "oc-tiny-terror-small3-end"
+18289.8 "Tiny Flare" Ability { id: "BCB7", source: "Tiny Mage" }
+18292.7 "--sync--" StartsUsing { id: "BCC9", source: "Tiny Mage" } forcejump "oc-tiny-terror-small3-end"
 
 18373.1 label "oc-tiny-terror-small3-holy"
 18374.5 "Tiny Warp (middle)" Ability { id: "BCCB", source: "Tiny Mage" }
