@@ -1381,7 +1381,7 @@ hideall "--sync--"
 33120.7 label "oc-necrophobia-ancient1-fire"
 33125.7 "Ancient Fire III" Ability { id: "B95F", source: "Necrophobia" }
 33135.4 "Ancient Blizzard III" Ability { id: "B960", source: "Necrophobia" }
-33141.2 "--sync-" StartsUsing { id: "B963", source: "Necrophobia" } forcejump "oc-necrophobia-ancient1-end"
+33141.2 "--sync--" StartsUsing { id: "B963", source: "Necrophobia" } forcejump "oc-necrophobia-ancient1-end"
 
 33220.7 label "oc-necrophobia-ancient1-blizzard"
 33225.7 "Ancient Blizzard III" Ability { id: "B960", source: "Necrophobia" }
