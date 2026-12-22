@@ -203,7 +203,6 @@ const triggerSet: TriggerSet<Data> = {
         'Shapeshifting Supercell': 'Supercell',
         'Right-Left Combination/Left-Right Combination': 'Right-Left/Left-Right Combination',
         'Tiny Flare/Tiny Holy': 'Tiny Flare/Holy',
-        'Tiny Meteor \\(cast\\)': '--sync--',
         'Storm\'s Breath/Poison Breath': 'Storm\'s/Poison Breath',
         'Fire IV/Blizzard IV/Thunder IV': 'Element',
         'Blizzard IV/Thunder IV/Fire IV': 'Element',
