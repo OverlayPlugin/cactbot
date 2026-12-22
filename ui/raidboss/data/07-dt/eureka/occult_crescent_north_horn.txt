@@ -77,7 +77,7 @@ hideall "--sync--"
 22600.0 "--sync--" SystemLogMessage { id: "7DC", param1: "1576" } window 100000,0
 22603.0 "--sync--" Ability { id: ["BD25", "BD49"], source: "Index" } # Normal/Extreme
 
-22606.0 "--sync--" StartsUsing { id: "BD1F", source: "Index" } window 10,50 jump "oc-index-normal" # Extreme will cast this as well, but at later point
+22606.0 "--sync--" StartsUsing { id: "BD1F", source: "Index" } window 10,5 jump "oc-index-normal" # Extreme will cast this as well, but at later point
 22609.0 "--sync--" StartsUsing { id: "BD17", source: "Index" } window 10,50 jump "oc-index-extreme"
 22611.0 "Flare (cast)?" #Ability { id: "BD1F", source: "Index" } # Normal
 22611.9 "Flare (Normal)?" #Ability { id: "BD21", source: "Index" }
@@ -1367,8 +1367,8 @@ hideall "--sync--"
 39011.9 "Flare" Ability { id: "BD21", source: "Index" }
 
 # Tutorial - Sealed Implements Bow => Harp or Harp => Bow
-39023.3 "--sync--" StartsUsing { id: "BD01", source: "Index" } jump "oc-index-implements1-harp" # Safety Sync
-39023.3 "--sync--" StartsUsing { id: "BD03", source: "Index" } jump "oc-index-implements1-bow"  # Safety Sync
+39023.3 "--sync--" StartsUsing { id: "BD01", source: "Index" } jump "oc-index-implements1-harp"
+39023.3 "--sync--" StartsUsing { id: "BD03", source: "Index" } jump "oc-index-implements1-bow"
 39028.3 "Sealed Implements (Harp/Bow)?" #Ability { id: ["BD00", "BD02"], source: "Index" }
 39030.3 "Romeo's Ballad/Aim?" #Ability { id: ["BD01", "BD03"], source: "Index" }
 39039.4 "Sealed Implements (Bow/Harp)?" #Ability { id: ["BD02", "BD00"], source: "Index" }
