@@ -2466,7 +2466,7 @@ hideall "--sync--"
 18186.8 "Tiny Blizzard III" #Ability { id: "BCBF", source: "Tiny Mage" }
 18189.8 "Tiny Flare/Tiny Holy?" #Ability { id: ["BCB7", "BCB8"], source: "Tiny Mage" }
 18197.6 "Tiny Thunder III" #Ability { id: "BCC9", source: "Tiny Mage" }
-18207.8 "Tiny Meteor (cast)" #Ability { id: "BCC0", source: "Tiny Mage" }
+18207.8 "--sync--" #Ability { id: "BCC0", source: "Tiny Mage" } # Tiny Meteor (cast)
 18207.8 "Tiny Meteor 1" #Ability { id: "BCC1", source: "Tiny Mage" }
 18209.8 "Tiny Meteor 2" #Ability { id: "BCC1", source: "Tiny Mage" }
 18211.8 "Tiny Meteor 3" #Ability { id: "BCC1", source: "Tiny Mage" }
@@ -2506,7 +2506,7 @@ hideall "--sync--"
 # Loop Begins, 12.2s pause between
 18402.8 label "oc-tiny-terror-loop"
 # Tiny Meteors
-18407.8 "Tiny Meteor (cast)" Ability { id: "BCC0", source: "Tiny Mage" }
+18407.8 "--sync--" Ability { id: "BCC0", source: "Tiny Mage" } # Tiny Meteor (cast)
 18407.8 "Tiny Meteor 1" #Ability { id: "BCC1", source: "Tiny Mage" }
 18409.8 "Tiny Meteor 2" #Ability { id: "BCC1", source: "Tiny Mage" }
 18411.8 "Tiny Meteor 3" #Ability { id: "BCC1", source: "Tiny Mage" }
