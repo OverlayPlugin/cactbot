@@ -1925,7 +1925,7 @@ hideall "--sync--"
 13357.3 label "oc-many-mouths-noxious-sides"
 13359.0 "Venom" Ability { id: "B870", source: "Pelekys" }
 13361.4 "Venom (expanding)" duration 7.6 #Ability { id: "B871", source: "Pelekys" }
-13364.0 "Noxious Nectar (Sides)" Ability { id: "C2DD", source: "Pelekys" }
+13364.0 "Noxious Nectar (Sides)" Ability { id: "B86F", source: "Pelekys" }
 13365.6 "Venom" Ability { id: "B870", source: "Pelekys" }
 13368.0 "Venom (expanding)" duration 7.6 #Ability { id: "B871", source: "Pelekys" }
 
