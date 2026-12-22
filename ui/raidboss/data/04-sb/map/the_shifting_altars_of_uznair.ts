@@ -316,6 +316,27 @@ const triggerSet: TriggerSet<Data> = {
     // Altar Diresaur: Heat Breath - front cone AoE
     // Altar Diresaur: Tail Smash - large rear cone AoE
   ],
+  timelineReplace: [
+    {
+      'locale': 'tc',
+      'replaceSync': {
+        'Altar Airavata': '神殿艾拉瓦塔',
+        'Altar Apanda': '神殿阿班達',
+        'Altar Arachne': '神殿阿剌克涅',
+        'Altar Beast': '神殿巨獸',
+        'Altar Chimera': '神殿奇美拉',
+        'Altar Dullahan': '神殿無頭騎士',
+        'Altar Kelpie': '神殿凱爾派',
+        'Altar Mandragora': '神殿曼德拉草',
+        'Altar Skatene': '神殿斯卡尼特',
+        'Altar Totem': '神殿圖騰',
+        'Hati': '哈提',
+        'The Great Gold Whisker': '金鯰大王',
+        'The Older One': '神殿舊日靈偶',
+        'The Winged': '神殿妖鳥',
+      },
+    },
+  ],
 };
 
 export default triggerSet;
