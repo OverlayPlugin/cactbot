@@ -431,9 +431,9 @@ hideall "--sync--"
 34496.5 "--roll 3--" #Ability { id: "B968", source: "Severing Head" }
 34497.7 "--roll 4--" #Ability { id: "B968", source: "Severing Head" }
 
-34500.3 "--sync--" StartsUsing { id: "B969", source: "Necrophobia" } jump "oc-necrophobia-severed4-blizzard-fire1"
-34500.3 "--sync--" StartsUsing { id: "B96A", source: "Necrophobia" } jump "oc-necrophobia-severed4-blizzard-blizzard1"
-34500.3 "--sync--" StartsUsing { id: "B96B", source: "Necrophobia" } jump "oc-necrophobia-severed4-blizzard-thunder1"
+34500.3 "--sync--" StartsUsing { id: "B969", source: "Necrophobia" } jump "oc-necrophobia-severed4-fire-fire1"
+34500.3 "--sync--" StartsUsing { id: "B96A", source: "Necrophobia" } jump "oc-necrophobia-severed4-fire-blizzard1"
+34500.3 "--sync--" StartsUsing { id: "B96B", source: "Necrophobia" } jump "oc-necrophobia-severed4-fire-thunder1"
 34505.0 "Severed Fire III/Severed Blizzard III/Severed Thunder III?" #Ability { id: ["B969", "B69A", "B69B"], source: "Necrophobia" }
 34505.0 "Ancient Fire III/Ancient Blizzard III/Ancient Thunder III?" #Ability { id: ["B96C", "B96D", "B96F"], source: "Severing Head" }
 34514.1 "Severed Blizzard III/Severed Thunder III/Severed Fire III?" #Ability { id: ["B96A", "B69B", "B969"], source: "Necrophobia" }
