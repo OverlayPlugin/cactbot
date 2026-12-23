@@ -616,7 +616,7 @@ hideall "--sync--"
 4116.1 "--tell 4--" #Ability { id: "B86C", source: "Phantom Hydra" }
 4117.3 "--tell 5--" #Ability { id: "B86C", source: "Phantom Hydra" }
 4117.5 "Elemental Cascade (holy)" #Ability { id: "B855", source: "Phantom Hydra" }
-4118.5 "-tell 6--" #Ability { id: "B86C", source: "Phantom Hydra" }
+4118.5 "--tell 6--" #Ability { id: "B86C", source: "Phantom Hydra" }
 4119.4 "Many-headed Breath (cast)" #Ability { id: "B86D", source: "Phantom Hydra" }
 
 # Elemental Cascade Branch 2: Fire first; Ends 4.8s earlier than Levin
@@ -657,7 +657,7 @@ hideall "--sync--"
 4210.6 "--tell 4--" #Ability { id: "B86C", source: "Phantom Hydra" }
 4211.8 "--tell 5--" #Ability { id: "B86C", source: "Phantom Hydra" }
 4212.0 "Elemental Cascade (holy)" #Ability { id: "B855", source: "Phantom Hydra" }
-4213.0 "-tell 6--" #Ability { id: "B86C", source: "Phantom Hydra" }
+4213.0 "--tell 6--" #Ability { id: "B86C", source: "Phantom Hydra" }
 4213.8 "Many-headed Breath (cast)" #Ability { id: "B86D", source: "Phantom Hydra" }
 
 # Elemental Cascade Branch 2 => Nigh-drawn Eruption or Far-flung Eruption Branch 3 (Loop version)
