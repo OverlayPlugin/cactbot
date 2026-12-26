@@ -741,9 +741,9 @@ hideall "--sync--"
 5146.6 "--sync--" ActorControlExtra { category: "019D", param1: "1", param2: "2" } jump "oc-appalling-behavior-bad1"
 5146.6 "--sync--" ActorControlExtra { category: "019D", param1: "10", param2: "20" } jump "oc-appalling-behavior-pain1"
 5146.6 "Mark 1" #ActorControlExtra { category: "019D", param1: ["1", "10"] } # Bad Breath
-5149.6 "Mark 2 (Paincracker/Bad Breath)?" #ActorControlExtra { category: "019D", param1: ["10", "1"] }
-5152.6 "Mark 3 (Bad Breath/Paincracker)?" #ActorControlExtra { category: "019D", param1: ["1", "10"] }
-5155.6 "Mark 4 (Paincracker/Bad Breath)?" #ActorControlExtra { category: "019D", param1: ["10", "1"] }
+5149.6 "Mark 2 (Plaincracker/Bad Breath)?" #ActorControlExtra { category: "019D", param1: ["10", "1"] }
+5152.6 "Mark 3 (Bad Breath/Plaincracker)?" #ActorControlExtra { category: "019D", param1: ["1", "10"] }
+5155.6 "Mark 4 (Plaincracker/Bad Breath)?" #ActorControlExtra { category: "019D", param1: ["10", "1"] }
 5158.9 "Esoteric Instruction" #Ability { id: "C26D", source: "Pallmagia" }
 5165.0 "Bad Breath/Plaincracker?" #Ability { id: ["C271", "C273"], source: "Pallmagia" }
 5169.6 "Plaincracker/Bad Breath?" #Ability { id: ["C273", "C271"], source: "Pallmagia" }
@@ -753,9 +753,9 @@ hideall "--sync--"
 5189.2 "Great Whirlwind" #Ability { id: "C512", source: "Pallmagia" }
 
 5246.6 label "oc-appalling-behavior-bad1"
-5249.6 "Mark 2 (Paincracker)" ActorControlExtra { category: "019D", param1: "10", param2: "20" } # Paincracker
+5249.6 "Mark 2 (Plaincracker)" ActorControlExtra { category: "019D", param1: "10", param2: "20" } # Plaincracker
 5252.6 "Mark 3 (Bad Breath)" ActorControlExtra { category: "019D", param1: "1", param2: "2" } # Bad Breath
-5255.6 "Mark 4 (Paincracker)" ActorControlExtra { category: "019D", param1: "10", param2: "20" } # Paincracker
+5255.6 "Mark 4 (Plaincracker)" ActorControlExtra { category: "019D", param1: "10", param2: "20" } # Plaincracker
 5258.9 "Esoteric Instruction" Ability { id: "C26D", source: "Pallmagia" }
 5265.0 "Bad Breath" Ability { id: "C271", source: "Pallmagia" }
 5269.6 "Plaincracker" Ability { id: "C273", source: "Pallmagia" }
@@ -765,7 +765,7 @@ hideall "--sync--"
 
 5346.6 label "oc-appalling-behavior-pain1"
 5349.6 "Mark 2 (Bad Breath)" ActorControlExtra { category: "019D", param1: "1", param2: "2" } # Bad Breath
-5352.6 "Mark 3 (Paincracker)" ActorControlExtra { category: "019D", param1: "10", param2: "20" } # Paincracker
+5352.6 "Mark 3 (Plaincracker)" ActorControlExtra { category: "019D", param1: "10", param2: "20" } # Plaincracker
 5355.6 "Mark 4 (Bad Breath)" ActorControlExtra { category: "019D", param1: "1", param2: "2" } # Bad Breath
 5358.9 "Esoteric Instruction" Ability { id: "C26D", source: "Pallmagia" }
 5365.0 "Plaincracker" Ability { id: "C273", source: "Pallmagia" }
@@ -797,9 +797,9 @@ hideall "--sync--"
 5448.9 "--sync--" ActorControlExtra { category: "019D", param1: "1", param2: "2" } jump "oc-appalling-behavior-bad2"
 5448.9 "--sync--" ActorControlExtra { category: "019D", param1: "10", param2: "20" } jump "oc-appalling-behavior-pain2"
 5448.9 "Mark 1" #ActorControlExtra { category: "019D", param1: ["1", "10"] } # Bad Breath
-5451.9 "Mark 2 (Paincracker/Bad Breath)?" #ActorControlExtra { category: "019D", param1: ["10", "1"] }
-5454.9 "Mark 3 (Bad Breath/Paincracker)?" #ActorControlExtra { category: "019D", param1: ["1", "10"] }
-5457.9 "Mark 4 (Paincracker/Bad Breath)?" #ActorControlExtra { category: "019D", param1: ["10", "1"] }
+5451.9 "Mark 2 (Plaincracker/Bad Breath)?" #ActorControlExtra { category: "019D", param1: ["10", "1"] }
+5454.9 "Mark 3 (Bad Breath/Plaincracker)?" #ActorControlExtra { category: "019D", param1: ["1", "10"] }
+5457.9 "Mark 4 (Plaincracker/Bad Breath)?" #ActorControlExtra { category: "019D", param1: ["10", "1"] }
 5461.2 "Esoteric Instruction" #Ability { id: "C26D", source: "Pallmagia" }
 5469.3 "Reverse Polarity" #Ability { id: "C26F", source: "Pallmagia" }
 5470.2 "--adds swap--" #Ability { id: ["C278", "C279", "C27A"], source: "Pallkeeper" }
@@ -809,9 +809,9 @@ hideall "--sync--"
 5487.8 "Plaincracker/Bad Breath?" #Ability { id: ["C273", "C271"], source: "Pallmagia" }
 
 5548.9 label "oc-appalling-behavior-bad2"
-5551.9 "Mark 2 (Paincracker)" ActorControlExtra { category: "019D", param1: "10", param2: "20" } # Paincracker
+5551.9 "Mark 2 (Plaincracker)" ActorControlExtra { category: "019D", param1: "10", param2: "20" } # Plaincracker
 5554.9 "Mark 3 (Bad Breath)" ActorControlExtra { category: "019D", param1: "1", param2: "2" } # Bad Breath
-5557.9 "Mark 4 (Paincracker)" ActorControlExtra { category: "019D", param1: "10", param2: "20" } # Paincracker
+5557.9 "Mark 4 (Plaincracker)" ActorControlExtra { category: "019D", param1: "10", param2: "20" } # Plaincracker
 5561.2 "Esoteric Instruction" Ability { id: "C26E", source: "Pallmagia" }
 5569.3 "Reverse Polarity" Ability { id: "C26F", source: "Pallmagia" }
 5570.2 "--adds swap--" Ability { id: ["C278", "C279", "C27A"], source: "Pallkeeper" }
@@ -823,7 +823,7 @@ hideall "--sync--"
 
 5648.9 label "oc-appalling-behavior-pain2"
 5651.9 "Mark 2 (Bad Breath)" ActorControlExtra { category: "019D", param1: "1", param2: "2" } # Bad Breath
-5654.9 "Mark 3 (Paincracker)" ActorControlExtra { category: "019D", param1: "10", param2: "20" } # Paincracker
+5654.9 "Mark 3 (Plaincracker)" ActorControlExtra { category: "019D", param1: "10", param2: "20" } # Plaincracker
 5657.9 "Mark 4 (Bad Breath)" ActorControlExtra { category: "019D", param1: "1", param2: "2" } # Bad Breath
 5661.2 "Esoteric Instruction" Ability { id: "C26E", source: "Pallmagia" }
 5669.3 "Reverse Polarity" Ability { id: "C26F", source: "Pallmagia" }
@@ -1889,7 +1889,7 @@ hideall "--sync--"
 13146.3 "Side Gardening" Ability { id: "B875", source: "Pelekys" }
 
 # Tutorial - Noxiuos Nectar Branch 1
-13157.1 "Noxious Nector (Sides/Front/Back)?" Ability { id: "B86F", source: "Pelekys" } jump "oc-many-mouths-noxious-sides"
+13157.1 "Noxious Nectar (Sides/Front/Back)?" Ability { id: "B86F", source: "Pelekys" } jump "oc-many-mouths-noxious-sides"
 13157.1 "--sync--" Ability { id: "C2DD", source: "Pelekys" } jump "oc-many-mouths-noxious-frontback"
 13158.8 "Venom" Ability { id: "B870", source: "Pelekys" }
 13161.2 "Venom (expanding)" #Ability { id: "B871", source: "Pelekys" } duration 7.6
@@ -1993,8 +1993,8 @@ hideall "--sync--"
 13852.1 "--sync--" Ability { id: "B87F", source: "Pelekys" }
 13853.2 "Acrid Rain" Ability { id: "B880", source: "Pelekys" }
 
-# Noxious Nector Branch 2
-13862.9 "Noxious Nector (Sides/Front/Back)?" Ability { id: "B86F", source: "Pelekys" } jump "oc-many-mouths-noxious2-sides"
+# Noxious Nectar Branch 2
+13862.9 "Noxious Nectar (Sides/Front/Back)?" Ability { id: "B86F", source: "Pelekys" } jump "oc-many-mouths-noxious2-sides"
 13862.9 "--sync--" Ability { id: "C2DD", source: "Pelekys" } jump "oc-many-mouths-noxious2-frontback"
 13864.6 "Venom" Ability { id: "B870", source: "Pelekys" }
 13867.0 "Venom (expanding)" #Ability { id: "B871", source: "Pelekys" } duration 7.6
@@ -2090,8 +2090,8 @@ hideall "--sync--"
 14557.5 "Venom Mist (cast)" Ability { id: ["B878", "B879", "B87A", "B87B"], source: "Pelekys" }
 14558.5 "Venom Mist" Ability { id: ["C573", "C574", "C575", "B87C"], source: "Pelekys" }
 
-# Noxious Nector Branch 3 (Loop Block)
-14568.1 "Noxious Nector (Sides/Front/Back)?" Ability { id: "B86F", source: "Pelekys" } jump "oc-many-mouths-noxious3-sides"
+# Noxious Nectar Branch 3 (Loop Block)
+14568.1 "Noxious Nectar (Sides/Front/Back)?" Ability { id: "B86F", source: "Pelekys" } jump "oc-many-mouths-noxious3-sides"
 14568.1 "--sync--" Ability { id: "C2DD", source: "Pelekys" } jump "oc-many-mouths-noxious3-frontback"
 14569.8 "Venom" Ability { id: "B870", source: "Pelekys" }
 14572.2 "Venom (expanding)" #Ability { id: "B871", source: "Pelekys" } duration 7.6
@@ -3048,7 +3048,7 @@ hideall "--sync--"
 23533.1 "Thunderfrost Tempest" #Ability { id: "BA79", source: "Green Head" }
 23535.1 "Hypothermal Combustion/Shock?" #Ability { id: ["BA5B", "BA5A"], source: ["Swirling Orb", "Ball Lightning"] }
 23541.4 "Summon" #Ability { id: "BA58", source: "Green Head" }
-23541.9 "--lighning/ice orbs?--" #AddedCombatant { name: ["Ball Lightning", "Swirling Orb"] }
+23541.9 "--lightning/ice orbs?--" #AddedCombatant { name: ["Ball Lightning", "Swirling Orb"] }
 23552.6 "Lightning Cluster" #Ability { id: "BA1A", source: "Green Head" }
 23552.6 "Ice Cluster" #Ability { id: "BC5C", source: "Blue Head" }
 23555.0 "Shock/Hypothermal Combustion?" #Ability { id: ["BA5A", "BA5B"], source: ["Ball Lightning", "Swirling Orb"] }
@@ -3070,7 +3070,7 @@ hideall "--sync--"
 # Boss Summons 4 Ball Lightnings
 # Bosses can target Front/Back or Back/Front
 23641.4 "Summon" Ability { id: "BA58", source: "Green Head" }
-23642.1 "--lighning orbs--" #AddedCombatant { name: "Ball Lightning" }
+23642.1 "--lightning orbs--" #AddedCombatant { name: "Ball Lightning" }
 23652.0 "--sync--" Ability { id: "BA1B", source: "Two-headed Aevis" }
 23652.6 "Lightning Cluster" Ability { id: "BA1A", source: "Green Head" }
 23652.6 "Ice Cluster" #Ability { id: "BC5C", source: "Blue Head" }
